@@ -1,6 +1,12 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,77 +14,77 @@
       "body": "{\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"example-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "body": "{\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"hfl-live-drift\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"hfl-live-drift\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"hfl-live-drift\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"hfl-live-drift\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "body": "{\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
+      "response": "{\"id\":270000012,\"issuer_id\":\"example-issuer-id\",\"match\":{},\"name\":\"changed-name\",\"oauth_scope\":\"example-oauth-scope\",\"target\":{\"type\":\"service_account\"}}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_rules/270000008/archive",
+      "path": "/v1/organizations/federation_rules/270000012/archive",
       "status": 200,
       "contentType": "application/json",
       "response": "{}"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_rules/270000008",
+      "path": "/v1/organizations/federation_rules/270000012",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

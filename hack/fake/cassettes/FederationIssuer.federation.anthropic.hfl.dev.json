@@ -1,6 +1,12 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,77 +14,77 @@
       "body": "{\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"example-issuer-url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "body": "{\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "body": "{\"issuer_url\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"hfl-live-drift\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"hfl-live-drift\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"hfl-live-drift\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"hfl-live-drift\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "body": "{\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000007,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
+      "response": "{\"id\":270000011,\"issuer_url\":\"changed-issuer_url\",\"name\":\"example-name\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/organizations/federation_issuers/270000007/archive",
+      "path": "/v1/organizations/federation_issuers/270000011/archive",
       "status": 200,
       "contentType": "application/json",
       "response": "{}"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/federation_issuers/270000007",
+      "path": "/v1/organizations/federation_issuers/270000011",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

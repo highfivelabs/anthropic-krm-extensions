@@ -1,1 +1,77 @@
-{}
+{
+  "Environment.environment.anthropic.hfl.dev": {
+    "date": "2026-12-04T14:57:08Z",
+    "lastPass": "2026-12-04T14:57:08Z",
+    "result": "pass",
+    "run": "hfl-live-2612041457-6914",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "target": "api.anthropic.com"
+  },
+  "Memory.memory.anthropic.hfl.dev": {
+    "date": "2026-12-04T14:57:22Z",
+    "lastPass": "2026-12-04T14:57:22Z",
+    "result": "pass",
+    "run": "hfl-live-2612041457-f448",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "target": "api.anthropic.com"
+  },
+  "MemoryStore.memory.anthropic.hfl.dev": {
+    "date": "2026-12-04T14:57:11Z",
+    "lastPass": "2026-12-04T14:57:11Z",
+    "result": "pass",
+    "run": "hfl-live-2612041457-6914",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "target": "api.anthropic.com"
+  },
+  "Vault.vault.anthropic.hfl.dev": {
+    "date": "2026-12-04T14:57:09Z",
+    "lastPass": "2026-12-04T14:57:09Z",
+    "result": "pass",
+    "run": "hfl-live-2612041457-6914",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "target": "api.anthropic.com"
+  },
+  "VaultCredential.vault.anthropic.hfl.dev": {
+    "date": "2026-12-04T14:57:52Z",
+    "lastPass": "2026-12-04T14:57:52Z",
+    "result": "pass",
+    "run": "hfl-live-2612041457-655d",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "target": "api.anthropic.com"
+  }
+}

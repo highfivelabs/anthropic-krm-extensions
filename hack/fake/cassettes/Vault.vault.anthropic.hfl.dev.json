@@ -5,78 +5,78 @@
     {
       "method": "POST",
       "path": "/v1/vaults",
-      "body": "{\"display_name\":\"example-display-name\"}",
+      "body": "{\"display_name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"example-display-name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}\",\"id\":270000003}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"example-display-name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}\",\"id\":270000003}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"example-display-name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}\",\"id\":270000003}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/vaults/270000019",
-      "body": "{\"display_name\":\"changed-display_name\"}",
+      "path": "/v1/vaults/270000003",
+      "body": "{\"display_name\":\"{{name}}-renamed\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}-renamed\",\"id\":270000003}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}-renamed\",\"id\":270000003}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "body": "{\"display_name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000003}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000003}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/vaults/270000019",
-      "body": "{\"display_name\":\"changed-display_name\"}",
+      "path": "/v1/vaults/270000003",
+      "body": "{\"display_name\":\"{{name}}-renamed\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}-renamed\",\"id\":270000003}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000019}\n"
+      "response": "{\"display_name\":\"{{name}}-renamed\",\"id\":270000003}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v1/vaults/270000019",
+      "path": "/v1/vaults/270000003",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

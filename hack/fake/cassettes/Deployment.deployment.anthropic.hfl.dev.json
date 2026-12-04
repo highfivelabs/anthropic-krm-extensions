@@ -1,87 +1,121 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
-      "path": "/v1/deployments",
-      "body": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"example-deployment\"}",
+      "path": "/v1/agents",
+      "body": "{\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}-agent\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"example-deployment\"}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/deployments/270000004",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"example-deployment\"}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/deployments/270000004",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"example-deployment\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000005,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}-agent\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/deployments/270000004",
-      "body": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}",
-      "status": 200,
+      "path": "/v1/environments",
+      "body": "{\"name\":\"{{name}}-env\"}",
+      "status": 201,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/deployments/270000004",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000006,\"name\":\"{{name}}-env\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/deployments/270000004",
-      "body": "{\"name\":\"hfl-live-drift\"}",
-      "status": 200,
+      "path": "/v1/deployments",
+      "body": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"environment_id\":280000006,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}",
+      "status": 201,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"hfl-live-drift\"}\n"
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/deployments/270000004",
+      "path": "/v1/deployments/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"hfl-live-drift\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/v1/deployments/270000004",
-      "body": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}\n"
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/deployments/270000004",
+      "path": "/v1/deployments/270000007",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"agent\":{\"id\":\"example-agent-id\",\"type\":\"agent\"},\"environment_id\":\"example-environment-id\",\"id\":270000004,\"initial_events\":[{\"content\":[{\"text\":\"Hello\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"changed-name\"}\n"
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/deployments/270000004/archive",
+      "path": "/v1/deployments/270000007",
+      "body": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/deployments/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/deployments/270000007",
+      "body": "{\"description\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"hfl-live-drift\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/deployments/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"hfl-live-drift\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/deployments/270000007",
+      "body": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/deployments/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"agent\":{\"id\":280000005,\"type\":\"agent\"},\"description\":\"live test, changed\",\"environment_id\":280000006,\"id\":270000007,\"initial_events\":[{\"content\":[{\"text\":\"Never sent: this deployment has no schedule.\",\"type\":\"text\"}],\"type\":\"user.message\"}],\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/deployments/270000007/archive",
       "status": 200,
       "contentType": "application/json",
       "response": "{}"
     },
     {
       "method": "GET",
-      "path": "/v1/deployments/270000004",
+      "path": "/v1/deployments/270000007",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/environments/280000006",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/v1/agents/280000005/archive",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000007}\n"
     }
   ]
 }

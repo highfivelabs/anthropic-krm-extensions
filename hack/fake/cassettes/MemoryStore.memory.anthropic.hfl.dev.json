@@ -1,82 +1,85 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
       "path": "/v1/memory_stores",
-      "body": "{\"name\":\"example-name\"}",
+      "body": "{\"description\":\"live test\",\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"example-name\"}\n"
+      "response": "{\"description\":\"live test\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"example-name\"}\n"
+      "response": "{\"description\":\"live test\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"example-name\"}\n"
+      "response": "{\"description\":\"live test\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/270000009",
-      "body": "{\"name\":\"changed-name\"}",
+      "path": "/v1/memory_stores/270000005",
+      "body": "{\"description\":\"live test, changed\",\"name\":\"{{name}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"changed-name\"}\n"
+      "response": "{\"description\":\"live test, changed\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"changed-name\"}\n"
+      "response": "{\"description\":\"live test, changed\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/270000009",
-      "body": "{\"name\":\"hfl-live-drift\"}",
+      "path": "/v1/memory_stores/270000005",
+      "body": "{\"description\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"hfl-live-drift\"}\n"
+      "response": "{\"description\":\"hfl-live-drift\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"hfl-live-drift\"}\n"
+      "response": "{\"description\":\"hfl-live-drift\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/270000009",
-      "body": "{\"name\":\"changed-name\"}",
+      "path": "/v1/memory_stores/270000005",
+      "body": "{\"description\":\"live test, changed\",\"name\":\"{{name}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"changed-name\"}\n"
+      "response": "{\"description\":\"live test, changed\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000009,\"name\":\"changed-name\"}\n"
+      "response": "{\"description\":\"live test, changed\",\"id\":270000005,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/270000009",
+      "path": "/v1/memory_stores/270000005",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

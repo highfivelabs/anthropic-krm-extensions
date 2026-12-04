@@ -1,0 +1,87 @@
+{
+  "recorded": "2026-12-04T14:57:08Z",
+  "target": "api.anthropic.com",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/vaults",
+      "body": "{\"display_name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:08.349516Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:08.349516Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:08.349516Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "body": "{\"display_name\":\"{{name}}-renamed\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}-renamed\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:08.746580Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}-renamed\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:08.746580Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "body": "{\"display_name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"hfl-live-drift\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:09.010227Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"hfl-live-drift\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:09.010227Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "body": "{\"display_name\":\"{{name}}-renamed\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}-renamed\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:09.261309Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:08.349516Z\",\"display_name\":\"{{name}}-renamed\",\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"metadata\":{},\"type\":\"vault\",\"updated_at\":\"2026-12-04T14:57:09.261309Z\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"vlt_011Chgt4eTk3bdMQJQVEcEAX\",\"type\":\"vault_deleted\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/vaults/vlt_011Chgt4eTk3bdMQJQVEcEAX",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"Vault not found.\"},\"request_id\":\"req_011Chgt4kvRxX92cUDArwYuj\"}"
+    }
+  ]
+}

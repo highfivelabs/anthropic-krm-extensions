@@ -5,69 +5,69 @@
     {
       "method": "POST",
       "path": "/v1/agents",
-      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}",
+      "body": "{\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent. Never run.\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent. Never run.\"}\n"
     },
     {
       "method": "GET",
       "path": "/v1/agents/270000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent. Never run.\"}\n"
     },
     {
       "method": "GET",
       "path": "/v1/agents/270000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent. Never run.\"}\n"
     },
     {
       "method": "POST",
       "path": "/v1/agents/270000001",
-      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}",
+      "body": "{\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}\n"
     },
     {
       "method": "GET",
       "path": "/v1/agents/270000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}\n"
     },
     {
       "method": "POST",
       "path": "/v1/agents/270000001",
-      "body": "{\"name\":\"hfl-live-drift\"}",
+      "body": "{\"system\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"hfl-live-drift\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"hfl-live-drift\"}\n"
     },
     {
       "method": "GET",
       "path": "/v1/agents/270000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"hfl-live-drift\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"hfl-live-drift\"}\n"
     },
     {
       "method": "POST",
       "path": "/v1/agents/270000001",
-      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}",
+      "body": "{\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}\n"
     },
     {
       "method": "GET",
       "path": "/v1/agents/270000001",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-haiku-5-5\"},\"name\":\"{{name}}\",\"system\":\"Live test agent, changed. Never run.\"}\n"
     },
     {
       "method": "POST",

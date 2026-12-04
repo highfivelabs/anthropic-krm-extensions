@@ -1,0 +1,106 @@
+{
+  "recorded": "2026-12-04T14:57:21Z",
+  "target": "api.anthropic.com",
+  "vars": {
+    "store": "memstore_01QLwFmgCjT3EszLj5R12Ek7",
+    "vault": "vlt_011Chgt5TwVggrZh3PUUwtW4"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores",
+      "body": "{\"name\":\"{{name}}-store\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":null,\"created_at\":\"2026-12-04T14:57:21.191280Z\",\"description\":\"\",\"id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"metadata\":{},\"name\":\"{{name}}-store\",\"type\":\"memory_store\",\"updated_at\":\"2026-12-04T14:57:21.191280Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories",
+      "body": "{\"content\":\"first\",\"path\":\"/live/{{name}}.md\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content_sha256\":\"a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e\",\"content_size_bytes\":5,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_011g51VBpJM2X1bvcYcKB82L\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:21.422612Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"first\",\"content_sha256\":\"a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e\",\"content_size_bytes\":5,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_011g51VBpJM2X1bvcYcKB82L\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:21.422612Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"first\",\"content_sha256\":\"a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e\",\"content_size_bytes\":5,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_011g51VBpJM2X1bvcYcKB82L\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:21.422612Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "body": "{\"content\":\"second\",\"path\":\"/live/{{name}}.md\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content_sha256\":\"16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4\",\"content_size_bytes\":6,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_011Ve2irWq68xAM5DtLPeTyz\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:21.815352Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"second\",\"content_sha256\":\"16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4\",\"content_size_bytes\":6,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_011Ve2irWq68xAM5DtLPeTyz\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:21.815352Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "body": "{\"content\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content_sha256\":\"08df811e0943124b4277b9d1598a94eabd512f00ecc2bb489bb6b741177b792a\",\"content_size_bytes\":14,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_01Ky8E5ttUPRgx1DqrAXupVj\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:22.069249Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"hfl-live-drift\",\"content_sha256\":\"08df811e0943124b4277b9d1598a94eabd512f00ecc2bb489bb6b741177b792a\",\"content_size_bytes\":14,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_01Ky8E5ttUPRgx1DqrAXupVj\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:22.069249Z\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "body": "{\"content\":\"second\",\"path\":\"/live/{{name}}.md\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content_sha256\":\"16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4\",\"content_size_bytes\":6,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_01UxhTX8UYgZBan5FxC9KXAh\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:22.358660Z\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"second\",\"content_sha256\":\"16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4\",\"content_size_bytes\":6,\"created_at\":\"2026-12-04T14:57:21.422612Z\",\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"memory_store_id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"memory_version_id\":\"memver_01UxhTX8UYgZBan5FxC9KXAh\",\"path\":\"/live/{{name}}.md\",\"type\":\"memory\",\"updated_at\":\"2026-12-04T14:57:22.358660Z\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"mem_01KJB69JDUVd3pmF4L5u7c4o\",\"type\":\"memory_deleted\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/memories/mem_01KJB69JDUVd3pmF4L5u7c4o",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"memory `mem_01KJB69JDUVd3pmF4L5u7c4o` not found\"},\"request_id\":\"req_011Chgt5iBFoK3Nxa5AYbLKK\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/memstore_01QLwFmgCjT3EszLj5R12Ek7/archive",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"archived_at\":\"2026-12-04T14:57:22.953469Z\",\"created_at\":\"2026-12-04T14:57:21.191280Z\",\"description\":\"\",\"id\":\"memstore_01QLwFmgCjT3EszLj5R12Ek7\",\"metadata\":{},\"name\":\"{{name}}-store\",\"type\":\"memory_store\",\"updated_at\":\"2026-12-04T14:57:22.953469Z\"}"
+    }
+  ]
+}

@@ -234,7 +234,7 @@ kinds:
   - anthropic_beta_environment
   sample:
     name: example-name
-  readiness: fake
+  readiness: live
 - kind: ExternalKey
   group: external.anthropic.hfl.dev
   version: v1alpha1
@@ -394,7 +394,7 @@ kinds:
   - anthropic_beta_memory_store
   sample:
     name: example-name
-  readiness: fake
+  readiness: live
 - kind: Memory
   group: memory.anthropic.hfl.dev
   version: v1alpha1
@@ -434,7 +434,7 @@ kinds:
     memoryStoreId: example-memoryStoreId
     content: example-content
     path: example-path
-  readiness: fake
+  readiness: live
 - kind: OrganizationWebhook
   group: organization.anthropic.hfl.dev
   version: v1alpha1
@@ -724,13 +724,19 @@ kinds:
   - auth.refresh.token_endpoint_auth.client_secret
   - auth.secret_value
   - auth.token
+  createOnly:
+  - auth.mcp_server_url
+  - auth.refresh.client_id
+  - auth.refresh.resource
+  - auth.refresh.token_endpoint
+  - auth.secret_name
   terraform:
   - anthropic_beta_vault_credential
   sample:
     vaultId: example-vaultId
     auth:
       type: environment_variable
-  readiness: fake
+  readiness: live
 - kind: Vault
   group: vault.anthropic.hfl.dev
   version: v1alpha1
@@ -766,7 +772,7 @@ kinds:
   - anthropic_beta_vault
   sample:
     display_name: example-display-name
-  readiness: fake
+  readiness: live
 - kind: WorkspaceMember
   group: workspace.anthropic.hfl.dev
   version: v1alpha1
@@ -854,6 +860,8 @@ kinds:
     param: id
     from: id
   protect: Archiving a workspace cannot be undone, and it deactivates every API key in the workspace.
+  createOnly:
+  - data_residency.workspace_geo
   terraform:
   - anthropic_workspace
   sample:
