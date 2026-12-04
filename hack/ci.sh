@@ -53,7 +53,7 @@ step() {
 
 generated() {
   hack/gen/generate.sh
-  git diff --exit-code -- hack/gen/kinds types.yaml config/crds config/rbac zz_generated.report.md examples
+  git diff --exit-code -- hack/gen/kinds types.yaml config/crds config/rbac zz_generated.report.md examples cmd/offramp/zz_generated.tfmap.json
   test -z "$(git status --porcelain -- examples)"   # no new example files left out
 }
 

@@ -45,6 +45,8 @@ read:
   path: /v1/memory_stores/{id}
   headers:
     anthropic-beta: agent-memory-2026-07-22
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/memory_stores/{id}
@@ -55,3 +57,6 @@ delete:
   path: /v1/memory_stores/{id}
   headers:
     anthropic-beta: agent-memory-2026-07-22
+protect: Deleting a memory store cannot be undone, and it deletes every memory in the store, with all
+  its versions. Sessions that have the store mounted get errors when they read or write it, and deployments
+  that mount it fail their next run.

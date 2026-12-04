@@ -91,3 +91,8 @@ delete:
   path: /v1/organizations/claude_tag/slack_channels/{id}
   headers:
     anthropic-beta: experimental-claude-tag-2026-10-21
+protect: 'Deleting it removes the channel from Claude Tag, with everything Claude Tag holds for it: its
+  settings and Bundle Targets, its sessions and their transcripts, running sessions included, its memory,
+  its routines and its artifacts. None of it can be restored. The channel in Slack and its messages are
+  not changed. The API also refuses to remove a channel while Claude is on in it, except in an organization
+  whose compliance configuration does not let it turn Claude off.'

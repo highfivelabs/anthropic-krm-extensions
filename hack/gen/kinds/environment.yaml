@@ -114,6 +114,8 @@ read:
   path: /v1/environments/{id}
   headers:
     anthropic-beta: managed-agents-2026-04-01
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/environments/{id}
@@ -124,3 +126,6 @@ delete:
   path: /v1/environments/{id}
   headers:
     anthropic-beta: managed-agents-2026-04-01
+protect: Deleting an environment cannot be undone, and a new environment has a new id. New sessions that
+  name the old id are refused, deployments that use it fail their next run, and Claude Tag settings that
+  name it keep the old id until you change them.

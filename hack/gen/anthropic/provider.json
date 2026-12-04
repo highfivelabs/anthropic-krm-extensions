@@ -54,6 +54,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaAgentExecutionIdentityModel": {
      "fields": [
@@ -1828,6 +1829,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Archiving an agent cannot be undone, and it archives every deployment of the agent, which cannot be undone either. A new agent has a new id and needs new deployments. Deployments of an agent that lists this one as a subagent fail their next run.",
+    "verb": "archive"
+   },
    "root": "BetaAgentModel",
    "schema": {
     "attributes": {
@@ -2945,6 +2950,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaBedrockAgentCreatedByModel": {
      "fields": [
@@ -4556,6 +4562,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Archiving an agent cannot be undone. A new agent has a new id. New sessions of this agent, or of an agent that lists this one as a subagent, are refused.",
+    "verb": "archive"
+   },
    "root": "BetaBedrockAgentModel",
    "schema": {
     "attributes": {
@@ -5878,6 +5888,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaBedrockMemoryStoreBackendModel": {
      "fields": [
@@ -6104,6 +6115,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting a store can't be undone, and no other store can take its ID.",
+    "verb": "delete"
    },
    "root": "BetaBedrockMemoryStoreModel",
    "schema": {
@@ -7663,6 +7678,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting it removes the channel from Claude Tag, with everything Claude Tag holds for it: its settings and Bundle Targets, its sessions and their transcripts, running sessions included, its memory, its routines and its artifacts. None of it can be restored. The channel in Slack and its messages are not changed. The API also refuses to remove a channel while Claude is on in it, except in an organization whose compliance configuration does not let it turn Claude off.",
+    "verb": "delete"
    },
    "root": "BetaClaudeTagSlackChannelModel",
    "schema": {
@@ -10356,6 +10375,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaDeploymentAgentModel": {
      "fields": [
@@ -12188,6 +12208,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaEnvironmentConfigCloudNetworkingModel": {
      "fields": [
@@ -12498,6 +12519,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting an environment cannot be undone, and a new environment has a new id. New sessions that name the old id are refused, deployments that use it fail their next run, and Claude Tag settings that name it keep the old id until you change them.",
+    "verb": "delete"
    },
    "root": "BetaEnvironmentModel",
    "schema": {
@@ -13067,6 +13092,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaMemoryStoreModel": {
      "fields": [
@@ -13160,6 +13186,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting a memory store cannot be undone, and it deletes every memory in the store, with all its versions. Sessions that have the store mounted get errors when they read or write it, and deployments that mount it fail their next run.",
+    "verb": "delete"
    },
    "root": "BetaMemoryStoreModel",
    "schema": {
@@ -13559,6 +13589,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Deleting an RBAC group cannot be undone. It removes the group's members and role assignments, so users who had permissions only through the group lose them. The group's spend limits, plugin settings and Artifact shares are removed as well.",
+    "verb": "delete"
+   },
    "root": "BetaRBACGroupModel",
    "schema": {
     "attributes": {
@@ -13896,6 +13930,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting a skill deletes every version, and that cannot be undone. Agents that still reference it, or pin one of its versions, stop working at their next session.",
+    "verb": "delete"
    },
    "root": null,
    "schema": {
@@ -14951,6 +14989,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaTunnelModel": {
      "fields": [
@@ -15025,6 +15064,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Archiving a tunnel cannot be undone. Its certificates are archived, its token stops working, and its domain is never assigned again, so MCP server URLs under that domain stop working.",
+    "verb": "archive"
    },
    "root": "BetaTunnelModel",
    "schema": {
@@ -15115,6 +15158,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaTunnelCertificateModel": {
      "fields": [
@@ -15307,6 +15351,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaVaultModel": {
      "fields": [
@@ -15390,6 +15435,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Deleting a vault cannot be undone, and it deletes every credential in the vault. Sessions that use the vault lose those credentials, and deployments that list it fail their next run.",
+    "verb": "delete"
    },
    "root": "BetaVaultModel",
    "schema": {
@@ -15495,6 +15544,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "BetaVaultCredentialAuthEnvironmentVariableInjectionLocationModel": {
      "fields": [
@@ -16807,6 +16857,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "FederationIssuerJWKSModel": {
      "fields": [
@@ -17102,6 +17153,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Archiving a federation issuer cannot be undone. A new issuer has a new id, and a federation rule cannot be pointed at another issuer, so the rules that used this one have to be created again.",
+    "verb": "archive"
+   },
    "root": "FederationIssuerModel",
    "schema": {
     "attributes": {
@@ -17318,6 +17373,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "FederationRuleMatchModel": {
      "fields": [
@@ -17602,6 +17658,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Archiving a federation rule cannot be undone, and token exchange through it stops immediately. A new rule has a new id, so whatever authenticates with this rule has to be pointed at the new id.",
+    "verb": "archive"
    },
    "root": "FederationRuleModel",
    "schema": {
@@ -18028,6 +18088,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Deleting an RBAC group cannot be undone. It removes the group's members and role assignments, so users who had permissions only through the group lose them. The group's spend limits, plugin settings and Artifact shares are removed as well.",
+    "verb": "delete"
+   },
    "root": "RBACGroupModel",
    "schema": {
     "attributes": {
@@ -18233,6 +18297,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "ServiceAccountModel": {
      "fields": [
@@ -18347,6 +18412,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Archiving a service account cannot be undone. A new service account is a new identity with a new id: workspace memberships and federation rules that name the old id do not carry over.",
+    "verb": "archive"
    },
    "root": "ServiceAccountModel",
    "schema": {
@@ -18573,6 +18642,10 @@
      ]
     }
    },
+   "protection": {
+    "loss": "Deleting a skill deletes every version, and that cannot be undone. Agents that still reference it, or pin one of its versions, stop working at their next session.",
+    "verb": "delete"
+   },
    "root": null,
    "schema": {
     "attributes": {
@@ -18700,6 +18773,7 @@
      }
     ]
    },
+   "goneIf": "ArchivedAt",
    "models": {
     "WorkspaceDataResidencyModel": {
      "fields": [
@@ -18848,6 +18922,10 @@
       }
      ]
     }
+   },
+   "protection": {
+    "loss": "Archiving a workspace cannot be undone, and it deactivates every API key in the workspace.",
+    "verb": "archive"
    },
    "root": "WorkspaceModel",
    "schema": {

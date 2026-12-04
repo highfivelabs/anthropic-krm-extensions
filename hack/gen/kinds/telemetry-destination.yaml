@@ -99,6 +99,7 @@ required:
 - workspaces
 writeOnly:
 - headers
+- workspaces.workspace_ids
 id: id
 create:
   method: POST

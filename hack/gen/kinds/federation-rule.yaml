@@ -87,9 +87,13 @@ create:
 read:
   method: GET
   path: /v1/organizations/federation_rules/{id}
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/organizations/federation_rules/{id}
 delete:
   method: POST
   path: /v1/organizations/federation_rules/{id}/archive
+protect: Archiving a federation rule cannot be undone, and token exchange through it stops immediately.
+  A new rule has a new id, so whatever authenticates with this rule has to be pointed at the new id.

@@ -25,3 +25,6 @@ update:
 delete:
   method: DELETE
   path: /v1/organizations/rbac_groups/{id}
+protect: Deleting an RBAC group cannot be undone. It removes the group's members and role assignments,
+  so users who had permissions only through the group lose them. The group's spend limits, plugin settings
+  and Artifact shares are removed as well.
