@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anthropic-krm": {
+      "command": "go",
+      "args": ["run", "./cmd/mcp"]
+    }
+  }
+}
