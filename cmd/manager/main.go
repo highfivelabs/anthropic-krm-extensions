@@ -6,8 +6,8 @@
 package main
 
 import (
-	"github.com/highfivelabs/krm-rest-runtime/manager"
 	extensions "github.com/highfivelabs/anthropic-krm-extensions"
+	"github.com/highfivelabs/krm-rest-runtime/manager"
 )
 
 func main() {
