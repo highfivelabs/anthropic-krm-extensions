@@ -60,7 +60,29 @@ replacement, import) left out. `NOTICE` gives the attribution.
 Where the API archives rather than deletes (agents, deployments, tunnels and
 their certificates, service accounts, workspaces, federation issuers and
 rules), deleting the object archives the resource, as the provider's destroy
-does.
+does. An archived resource counts as gone, as the provider drops it from
+state: the object makes a new one.
+
+Deletion protection works as the provider's `deletion_protection`, which is
+on by default. Eleven kinds whose deletion cannot be undone (Agent,
+Environment, MemoryStore, Vault, Tunnel, ClaudeTagSlackChannel, RbacGroup,
+ServiceAccount, Workspace, FederationIssuer, FederationRule) delete or
+archive their resource only when the object carries
+`krm.hfl.dev/deletion-policy: delete`. Without it, deleting the object
+sends nothing and leaves it Ready False, reason `DeletionProtected`, with
+the provider's own account of what would be lost. `abandon` releases the
+resource without deleting it.
+
+## Moving from Terraform
+
+`cmd/offramp` turns a Terraform state into manifests that take over its
+resources without changing them; see
+[docs/terraform-migration.md](docs/terraform-migration.md).
+
+```sh
+terraform show -json > state.json
+go run ./cmd/offramp --namespace claude state.json > claude.yaml
+```
 
 ## Install
 

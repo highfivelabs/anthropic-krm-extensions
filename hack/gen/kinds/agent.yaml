@@ -277,6 +277,8 @@ read:
   path: /v1/agents/{id}
   headers:
     anthropic-beta: managed-agents-2026-04-01
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/agents/{id}
@@ -287,3 +289,6 @@ delete:
   path: /v1/agents/{id}/archive
   headers:
     anthropic-beta: managed-agents-2026-04-01
+protect: Archiving an agent cannot be undone, and it archives every deployment of the agent, which cannot
+  be undone either. A new agent has a new id and needs new deployments. Deployments of an agent that lists
+  this one as a subagent fail their next run.

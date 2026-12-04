@@ -20,8 +20,12 @@ read:
   path: /v1/tunnels/{id}
   headers:
     anthropic-beta: mcp-tunnels-2026-06-22
+  goneIf:
+  - archived_at
 delete:
   method: POST
   path: /v1/tunnels/{id}/archive
   headers:
     anthropic-beta: mcp-tunnels-2026-06-22
+protect: Archiving a tunnel cannot be undone. Its certificates are archived, its token stops working,
+  and its domain is never assigned again, so MCP server URLs under that domain stop working.

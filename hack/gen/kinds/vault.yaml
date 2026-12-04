@@ -28,6 +28,8 @@ read:
   path: /v1/vaults/{id}
   headers:
     anthropic-beta: managed-agents-2026-04-01
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/vaults/{id}
@@ -38,3 +40,5 @@ delete:
   path: /v1/vaults/{id}
   headers:
     anthropic-beta: managed-agents-2026-04-01
+protect: Deleting a vault cannot be undone, and it deletes every credential in the vault. Sessions that
+  use the vault lose those credentials, and deployments that list it fail their next run.

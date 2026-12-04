@@ -20,6 +20,8 @@ kinds:
     path: /v1/agents/{id}
     headers:
       anthropic-beta: managed-agents-2026-04-01
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/agents/{id}
@@ -33,6 +35,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Archiving an agent cannot be undone, and it archives every deployment of the agent, which cannot be undone either. A new agent has a new id and needs new deployments. Deployments of an agent that lists this one as a subagent fail their next run.
   terraform:
   - anthropic_beta_agent
   sample:
@@ -100,6 +103,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: "Deleting it removes the channel from Claude Tag, with everything Claude Tag holds for it: its settings and Bundle Targets, its sessions and their transcripts, running sessions included, its memory, its routines and its artifacts. None of it can be restored. The channel in Slack and its messages are not changed. The API also refuses to remove a channel while Claude is on in it, except in an organization whose compliance configuration does not let it turn Claude off."
   createOnly:
   - slack
   terraform:
@@ -166,6 +170,8 @@ kinds:
     path: /v1/deployments/{id}
     headers:
       anthropic-beta: managed-agents-2026-04-01
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/deployments/{id}
@@ -208,6 +214,8 @@ kinds:
     path: /v1/environments/{id}
     headers:
       anthropic-beta: managed-agents-2026-04-01
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/environments/{id}
@@ -221,6 +229,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Deleting an environment cannot be undone, and a new environment has a new id. New sessions that name the old id are refused, deployments that use it fail their next run, and Claude Tag settings that name it keep the old id until you change them.
   terraform:
   - anthropic_beta_environment
   sample:
@@ -265,6 +274,8 @@ kinds:
   read:
     method: GET
     path: /v1/organizations/federation_issuers/{id}
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/organizations/federation_issuers/{id}
@@ -274,6 +285,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Archiving a federation issuer cannot be undone. A new issuer has a new id, and a federation rule cannot be pointed at another issuer, so the rules that used this one have to be created again.
   terraform:
   - anthropic_federation_issuer
   sample:
@@ -321,6 +333,8 @@ kinds:
   read:
     method: GET
     path: /v1/organizations/federation_rules/{id}
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/organizations/federation_rules/{id}
@@ -330,6 +344,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Archiving a federation rule cannot be undone, and token exchange through it stops immediately. A new rule has a new id, so whatever authenticates with this rule has to be pointed at the new id.
   writeOnly:
   - workspace_id
   createOnly:
@@ -359,6 +374,8 @@ kinds:
     path: /v1/memory_stores/{id}
     headers:
       anthropic-beta: agent-memory-2026-07-22
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/memory_stores/{id}
@@ -372,6 +389,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Deleting a memory store cannot be undone, and it deletes every memory in the store, with all its versions. Sessions that have the store mounted get errors when they read or write it, and deployments that mount it fail their next run.
   terraform:
   - anthropic_beta_memory_store
   sample:
@@ -502,6 +520,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Deleting an RBAC group cannot be undone. It removes the group's members and role assignments, so users who had permissions only through the group lose them. The group's spend limits, plugin settings and Artifact shares are removed as well.
   terraform:
   - anthropic_rbac_group
   - anthropic_beta_rbac_group
@@ -519,6 +538,8 @@ kinds:
   read:
     method: GET
     path: /v1/organizations/service_accounts/{id}
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/organizations/service_accounts/{id}
@@ -528,6 +549,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: "Archiving a service account cannot be undone. A new service account is a new identity with a new id: workspace memberships and federation rules that name the old id do not carry over."
   createOnly:
   - name
   terraform:
@@ -589,6 +611,7 @@ kinds:
     from: id
   writeOnly:
   - headers
+  - workspaces.workspace_ids
   terraform:
   - anthropic_beta_telemetry_destination
   sample:
@@ -611,6 +634,8 @@ kinds:
     path: /v1/tunnels/{tunnel_id}/certificates/{id}
     headers:
       anthropic-beta: mcp-tunnels-2026-06-22
+    goneIf:
+    - archived_at
   delete:
     method: POST
     path: /v1/tunnels/{tunnel_id}/certificates/{id}/archive
@@ -645,6 +670,8 @@ kinds:
     path: /v1/tunnels/{id}
     headers:
       anthropic-beta: mcp-tunnels-2026-06-22
+    goneIf:
+    - archived_at
   delete:
     method: POST
     path: /v1/tunnels/{id}/archive
@@ -653,6 +680,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Archiving a tunnel cannot be undone. Its certificates are archived, its token stops working, and its domain is never assigned again, so MCP server URLs under that domain stop working.
   terraform:
   - anthropic_beta_tunnel
   sample: {}
@@ -672,6 +700,8 @@ kinds:
     path: /v1/vaults/{vault_id}/credentials/{id}
     headers:
       anthropic-beta: managed-agents-2026-04-01
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/vaults/{vault_id}/credentials/{id}
@@ -688,6 +718,12 @@ kinds:
   id:
     param: id
     from: id
+  writeOnly:
+  - auth.access_token
+  - auth.refresh.refresh_token
+  - auth.refresh.token_endpoint_auth.client_secret
+  - auth.secret_value
+  - auth.token
   terraform:
   - anthropic_beta_vault_credential
   sample:
@@ -710,6 +746,8 @@ kinds:
     path: /v1/vaults/{id}
     headers:
       anthropic-beta: managed-agents-2026-04-01
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/vaults/{id}
@@ -723,6 +761,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Deleting a vault cannot be undone, and it deletes every credential in the vault. Sessions that use the vault lose those credentials, and deployments that list it fail their next run.
   terraform:
   - anthropic_beta_vault
   sample:
@@ -803,6 +842,8 @@ kinds:
   read:
     method: GET
     path: /v1/organizations/workspaces/{id}
+    goneIf:
+    - archived_at
   update:
     method: POST
     path: /v1/organizations/workspaces/{id}
@@ -812,6 +853,7 @@ kinds:
   id:
     param: id
     from: id
+  protect: Archiving a workspace cannot be undone, and it deactivates every API key in the workspace.
   terraform:
   - anthropic_workspace
   sample:

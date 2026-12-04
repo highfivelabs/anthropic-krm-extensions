@@ -57,9 +57,13 @@ create:
 read:
   method: GET
   path: /v1/organizations/federation_issuers/{id}
+  goneIf:
+  - archived_at
 update:
   method: POST
   path: /v1/organizations/federation_issuers/{id}
 delete:
   method: POST
   path: /v1/organizations/federation_issuers/{id}/archive
+protect: Archiving a federation issuer cannot be undone. A new issuer has a new id, and a federation rule
+  cannot be pointed at another issuer, so the rules that used this one have to be created again.
