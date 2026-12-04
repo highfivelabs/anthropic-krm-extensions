@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/slack_workspaces/example-slackWorkspaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/slack_workspaces/example-slackWorkspaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/slack_workspaces/example-slackWorkspaceId",
+      "body": "{\"settings\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"settings\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/slack_workspaces/example-slackWorkspaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"settings\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/slack_workspaces/example-slackWorkspaceId",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"settings\":{}}\n"
+    }
+  ]
+}

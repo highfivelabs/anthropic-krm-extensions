@@ -1,0 +1,25 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# apiKey: an Admin API key (sk-ant-admin...) for organization resources
+# (workspaces, members, service accounts, groups, federation), or a
+# workspace's API key for Managed Agents resources (agents, environments,
+# vaults, memory stores). A namespace that manages both has two Connections,
+# and objects name the other with spec.connectionRef.name.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: anthropic-credentials
+  namespace: team-a
+stringData:
+  apiKey: <api key>
+---
+apiVersion: core.anthropic.hfl.dev/v1alpha1
+kind: Connection
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  baseURL: https://api.anthropic.com
+  secretRef:
+    name: anthropic-credentials

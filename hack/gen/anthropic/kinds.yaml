@@ -1,0 +1,132 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The kinds derive.py writes, one per Claude Platform resource, and what the
+# provider's model alone cannot say. Per kind:
+#
+#   terraform: the Terraform types it stands in for; the first one's model
+#              and calls are used (a GA type before its beta twin, which
+#              makes the same calls behind an anthropic-beta header)
+#   group:     the API group's first label: the type's first word, past
+#              the release stage (anthropic_beta_agent: agent)
+#   shape:     crud (default) or settings
+#   idFrom:    crud: the create answer's field that is the ID, where it is
+#              not `id` (a member is named by its user's ID)
+#   read:      {path, find}: read by finding it in a list, where the API
+#              gets none singly (the provider reads the list too)
+#   paramFields: {placeholder: spec field}, where the field is not the
+#              placeholder in camelCase
+#   createOnly, writeOnly: beside the model's create_only and write_only
+#   sample:    a valid spec for the fake tests, where the generated one from
+#              the required fields is not
+#   forget:    crud with no delete: why
+#   noUpdate:  leave out the provider's update call (the comment says why)
+#
+# Types with no kind are in vendor.yaml's hardBlocks, with the reason.
+kinds:
+  # ---- Claude Managed Agents
+  Agent:
+    terraform: [anthropic_beta_agent]
+    group: agent
+    sample: {name: example-agent, model: {id: claude-opus-5-5}}
+  Environment:
+    terraform: [anthropic_beta_environment]
+    group: environment
+  Deployment:
+    terraform: [anthropic_beta_deployment]
+    group: deployment
+    sample:
+      name: example-deployment
+      agent: {type: agent, id: example-agent-id}
+      environment_id: example-environment-id
+      initial_events: [{type: user.message, content: [{type: text, text: Hello}]}]
+  Vault:
+    terraform: [anthropic_beta_vault]
+    group: vault
+  VaultCredential:
+    terraform: [anthropic_beta_vault_credential]
+    group: vault
+    paramFields: {vault_id: vaultId}
+  MemoryStore:
+    terraform: [anthropic_beta_memory_store]
+    group: memory
+  Memory:
+    terraform: [anthropic_beta_memory]
+    group: memory
+  Tunnel:
+    terraform: [anthropic_beta_tunnel]
+    group: tunnel
+  TunnelCertificate:
+    terraform: [anthropic_beta_tunnel_certificate]
+    group: tunnel
+  # ---- Organization administration (Admin API)
+  Workspace:
+    terraform: [anthropic_workspace]
+    group: workspace
+  WorkspaceMember:
+    terraform: [anthropic_workspace_member]
+    group: workspace
+    idFrom: user_id
+  WorkspaceServiceAccount:
+    terraform: [anthropic_workspace_service_account]
+    group: workspace
+    idFrom: service_account_id
+  ServiceAccount:
+    terraform: [anthropic_service_account]
+    group: service
+  RbacGroup:
+    terraform: [anthropic_rbac_group, anthropic_beta_rbac_group]
+    group: rbac
+  RbacGroupMember:
+    terraform: [anthropic_rbac_group_member, anthropic_beta_rbac_group_member]
+    group: rbac
+    idFrom: user_id
+    read:
+      path: /v1/organizations/rbac_groups/{rbac_group_id}/members
+      find: {list: data, field: user_id}
+  FederationIssuer:
+    terraform: [anthropic_federation_issuer]
+    group: federation
+  FederationRule:
+    terraform: [anthropic_federation_rule]
+    group: federation
+  FederationRuleWorkspace:
+    terraform: [anthropic_federation_rule_workspace]
+    group: federation
+    idFrom: workspace_id
+    read:
+      path: /v1/organizations/federation_rules/{federation_rule_id}/workspaces
+      find: {list: data, field: workspace_id}
+  ExternalKey:
+    terraform: [anthropic_external_key]
+    group: external
+  ComplianceSettings:
+    terraform: [anthropic_compliance_settings]
+    group: compliance
+    shape: settings
+  SpendLimit:
+    terraform: [anthropic_beta_spend_limit]
+    group: spend
+    # The provider changes a limit by sending its create again (POST
+    # /v1/organizations/spend_limits, an upsert keyed on scope and period),
+    # which names no ID; the fake API cannot tell such a call from a new
+    # limit. Until it can, a changed limit is drift to fix by re-creating.
+    noUpdate: true
+  OrganizationWebhook:
+    terraform: [anthropic_beta_organization_webhook]
+    group: organization
+  TelemetryDestination:
+    terraform: [anthropic_beta_telemetry_destination]
+    group: telemetry
+  # ---- Claude in Slack (Claude tag)
+  ClaudeTagSlackChannel:
+    terraform: [anthropic_beta_claude_tag_slack_channel]
+    group: claude
+  ClaudeTagSlackWorkspace:
+    terraform: [anthropic_beta_claude_tag_slack_workspace]
+    group: claude
+    shape: settings
+    paramFields: {id: slackWorkspaceId}
+  ClaudeTagBundleTarget:
+    terraform: [anthropic_beta_claude_tag_bundle_target]
+    group: claude

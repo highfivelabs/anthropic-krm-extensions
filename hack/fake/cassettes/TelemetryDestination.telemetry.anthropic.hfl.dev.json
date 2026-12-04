@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/organizations/telemetry_destinations",
+      "body": "{\"endpoint_url\":\"example-endpoint-url\",\"workspaces\":{\"type\":\"all\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"example-endpoint-url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"example-endpoint-url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"example-endpoint-url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "body": "{\"endpoint_url\":\"changed-endpoint_url\",\"workspaces\":{\"type\":\"all\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"changed-endpoint_url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"changed-endpoint_url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "body": "{\"endpoint_url\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"hfl-live-drift\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"hfl-live-drift\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "body": "{\"endpoint_url\":\"changed-endpoint_url\",\"workspaces\":{\"type\":\"all\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"changed-endpoint_url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"endpoint_url\":\"changed-endpoint_url\",\"id\":270000015,\"workspaces\":{\"type\":\"all\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/telemetry_destinations/270000015",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/organizations/rbac_groups/example-rbacGroupId/members",
+      "body": "{\"user_id\":\"example-user-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"user_id\":\"example-user-id\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/rbac_groups/example-rbacGroupId/members",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"user_id\":\"example-user-id\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/rbac_groups/example-rbacGroupId/members/example-user-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/rbac_groups/example-rbacGroupId/members",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

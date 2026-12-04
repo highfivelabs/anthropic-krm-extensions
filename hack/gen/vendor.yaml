@@ -1,0 +1,43 @@
+# Inputs to krm-rest-runtime/gen/krmgen.py.
+#
+# Anthropic publishes no OpenAPI spec of its Admin and Managed Agents APIs,
+# so every kind here is a hand-written one (hack/gen/kinds/), and those files
+# are themselves written by hack/gen/anthropic/derive.py from Anthropic's own
+# Terraform provider and Go SDK at the versions hack/gen/anthropic/pins.yaml
+# names (README "How it works").
+vendor: anthropic
+title: Anthropic
+groupSuffix: anthropic.hfl.dev
+connectionKind: Connection
+credentialKeys:
+- apiKey
+baseURLHelp: 'Claude API base URL; default https://api.anthropic.com.'
+terraform:
+  provider: anthropics/anthropic
+  prefix: anthropic
+  gaps: terraform-gaps.json
+specs: []
+# The report's words for where field descriptions come from.
+descriptionSource: >-
+  from Anthropic's Terraform provider's schema (anthropics/terraform-provider-anthropic,
+  Apache-2.0; hack/gen/anthropic/derive.py), its lines about Terraform's own workflow left out
+# Kinds written by hack/gen/anthropic/derive.py (hack/gen/kinds/*.yaml).
+handwritten: {dir: kinds}
+# Terraform types that are not kinds yet (README "Not covered", generated).
+hardBlocks:
+  anthropic_beta_bedrock_agent: >-
+    Claude Managed Agents on Amazon Bedrock: the provider sends these calls
+    through the SDK's Bedrock client, to Amazon Bedrock's endpoint and signed
+    with AWS SigV4, which this manager's client (an Anthropic API key) does
+    not do.
+  anthropic_beta_bedrock_memory: >-
+    On Amazon Bedrock, as anthropic_beta_bedrock_agent.
+  anthropic_beta_bedrock_memory_store: >-
+    On Amazon Bedrock, as anthropic_beta_bedrock_agent.
+  anthropic_skill: >-
+    A skill is made by uploading its directory as multipart files (POST
+    /v1/skills, files[] with their paths), and changed by uploading a new
+    version; the manager's multipart bodies take single file fields, not a
+    directory.
+  anthropic_beta_skill: >-
+    As anthropic_skill.

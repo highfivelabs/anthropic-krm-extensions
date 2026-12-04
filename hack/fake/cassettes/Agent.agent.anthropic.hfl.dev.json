@@ -1,0 +1,87 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/agents",
+      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"example-agent\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/agents/270000001",
+      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/agents/270000001",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/agents/270000001",
+      "body": "{\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000001,\"model\":{\"id\":\"claude-opus-5-5\"},\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/agents/270000001/archive",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/agents/270000001",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
