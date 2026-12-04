@@ -1,0 +1,13 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# What the kinds are derived from (derive.py, refresh.sh). Move a pin, run
+# refresh.sh, then hack/gen/generate.sh, and commit what changes.
+provider:
+  source: anthropics/anthropic            # the Terraform Registry address
+  repo: https://github.com/anthropics/terraform-provider-anthropic
+  version: 0.1.0
+  commit: 233e00dea5666a2f6fec5aa607aa6988f7770bcf   # tag v0.1.0
+sdk:
+  module: github.com/anthropics/anthropic-sdk-go/v2
+  version: v2.17.0                        # the provider's go.mod at that commit
