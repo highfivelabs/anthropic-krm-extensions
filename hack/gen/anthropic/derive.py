@@ -416,9 +416,13 @@ def derive(root):
             else:
                 # Inside it: a nested secret the API never returns
                 # (a vault credential's auth.token), by its dotted path.
-                write_only += nested_write_only(res["models"], f["type"], f["name"])
+                write_only += nested_flagged(res["models"], f["type"], f["name"], {"write_only", "no_refresh"})
             if "create_only" in flags and update:
                 create_only.append(f["name"])
+            elif update:
+                # Inside it: a field the update refuses (a vault
+                # credential's auth.mcp_server_url), by its dotted path.
+                create_only += nested_flagged(res["models"], f["type"], f["name"], {"create_only"})
         for k in kc.get("writeOnly") or []:
             if k not in write_only:
                 write_only.append(k)
@@ -482,10 +486,11 @@ def derive(root):
 
 # ------------------------------------------------------------------ offramp
 
-def nested_write_only(models, t, prefix, depth=0):
-    """The dotted wire paths of the write-only fields inside a field of Go
-    type t, through objects and union arms (whose fields sit in the union's
-    own object), not lists or maps, whose items have no dotted path."""
+def nested_flagged(models, t, prefix, want, depth=0):
+    """The dotted wire paths of the fields inside a field of Go type t that
+    carry one of the flags in want (write_only, create_only), through objects
+    and union arms (whose fields sit in the union's own object), not lists or
+    maps, whose items have no dotted path."""
     base = t.lstrip("*")
     if base.startswith("customfield.NestedObject["):
         base = inner(base)
@@ -496,16 +501,16 @@ def nested_write_only(models, t, prefix, depth=0):
     u = st.get("union")
     for f in st["fields"]:
         if u and f["go"] in u["arms"]:
-            out += nested_write_only(models, f["type"], prefix, depth + 1)
+            out += nested_flagged(models, f["type"], prefix, want, depth + 1)
             continue
         if f.get("where") != "json" or f["name"] in ("", "-"):
             continue
         flags = f.get("flags") or []
         path = prefix + "." + f["name"]
-        if "write_only" in flags or "no_refresh" in flags:
+        if want & set(flags):
             out.append(path)
         else:
-            out += nested_write_only(models, f["type"], path, depth + 1)
+            out += nested_flagged(models, f["type"], path, want, depth + 1)
     return sorted(set(out))
 
 def offramp_entry(kind, kc, doc, res, id_ph, names):

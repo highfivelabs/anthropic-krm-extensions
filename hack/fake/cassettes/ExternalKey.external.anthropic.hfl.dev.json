@@ -1,6 +1,12 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
@@ -8,23 +14,23 @@
       "body": "{\"provider_config\":{\"type\":\"aws\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000006,\"provider_config\":{\"type\":\"aws\"}}\n"
+      "response": "{\"id\":270000010,\"provider_config\":{\"type\":\"aws\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/external_keys/270000006",
+      "path": "/v1/organizations/external_keys/270000010",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000006,\"provider_config\":{\"type\":\"aws\"}}\n"
+      "response": "{\"id\":270000010,\"provider_config\":{\"type\":\"aws\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v1/organizations/external_keys/270000006",
+      "path": "/v1/organizations/external_keys/270000010",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v1/organizations/external_keys/270000006",
+      "path": "/v1/organizations/external_keys/270000010",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

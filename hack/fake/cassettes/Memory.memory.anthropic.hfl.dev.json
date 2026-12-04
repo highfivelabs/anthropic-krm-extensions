@@ -1,85 +1,104 @@
 {
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "store": 280000003,
+    "vault": 280000001
+  },
   "interactions": [
     {
       "method": "POST",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories",
-      "body": "{\"content\":\"example-content\",\"path\":\"example-path\"}",
+      "path": "/v1/memory_stores",
+      "body": "{\"name\":\"{{name}}-store\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000003,\"name\":\"{{name}}-store\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
-      "body": "{\"content\":\"changed-content\",\"path\":\"example-path\"}",
-      "status": 200,
+      "path": "/v1/memory_stores/280000003/memories",
+      "body": "{\"content\":\"first\",\"path\":\"/live/{{name}}.md\"}",
+      "status": 201,
       "contentType": "application/json",
-      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"first\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"first\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"first\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
+      "body": "{\"content\":\"second\",\"path\":\"/live/{{name}}.md\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"second\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"second\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "body": "{\"content\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "POST",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
-      "body": "{\"content\":\"changed-content\",\"path\":\"example-path\"}",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
+      "body": "{\"content\":\"second\",\"path\":\"/live/{{name}}.md\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"second\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+      "response": "{\"content\":\"second\",\"id\":270000006,\"path\":\"/live/{{name}}.md\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "path": "/v1/memory_stores/280000003/memories/270000006",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/280000003/archive",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000004}\n"
     }
   ]
 }

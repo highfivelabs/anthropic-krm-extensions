@@ -1,0 +1,87 @@
+{
+  "recorded": "2026-12-04T14:57:05Z",
+  "target": "api.anthropic.com",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/environments",
+      "body": "{\"description\":\"live test\",\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:05.497822Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:05.497822Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:05.497822Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "body": "{\"description\":\"live test, changed\",\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test, changed\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:06.186540Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test, changed\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:06.186540Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "body": "{\"description\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"hfl-live-drift\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:06.742901Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"hfl-live-drift\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:06.742901Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "body": "{\"description\":\"live test, changed\",\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test, changed\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:07.248643Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment\",\"name\":\"{{name}}\",\"description\":\"live test, changed\",\"created_at\":\"2026-12-04T14:57:05.497822Z\",\"updated_at\":\"2026-12-04T14:57:07.248643Z\",\"archived_at\":null,\"state\":\"active\",\"config\":{\"type\":\"cloud\",\"packages\":{\"type\":\"packages\",\"pip\":[],\"npm\":[],\"apt\":[],\"cargo\":[],\"gem\":[],\"go\":[]},\"networking\":{\"type\":\"unrestricted\"}},\"metadata\":{},\"scope\":\"organization\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"env_01CvoGDeDdycQkY9BfQaaK5j\",\"type\":\"environment_deleted\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/environments/env_01CvoGDeDdycQkY9BfQaaK5j",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"Environment env_01CvoGDeDdycQkY9BfQaaK5j not found.\"},\"request_id\":\"req_011Chgt4dVhNdys6uwwt6jyd\"}"
+    }
+  ]
+}

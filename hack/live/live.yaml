@@ -8,8 +8,95 @@
 # How it works and what the {{...}} templates mean: krm-rest-runtime
 # docs/live.md.
 #
-# None yet: no test organization's key exists (BND-177). The secret will hold
-# an Admin API key of a dedicated test organization.
-secret: krm-live-anthropic      # JSON: {"apiKey": "sk-ant-admin..."}
+# The secret holds an API key of a user in a dedicated test organization,
+# scoped to one workspace with nothing else in it. It reaches the
+# workspace's Managed Agents resources; the organization's own kinds
+# (workspaces, members, service accounts, federation, spend limits) need an
+# Admin API key or an org:admin token and are not run live yet.
+#
+# Nothing here runs a model: agents, environments, vaults, credentials,
+# memory stores and memories are configuration, and the deployment has no
+# schedule, so it never fires. No session starts and no token is billed.
+# Everything a run makes is named hfl-live-<stamp>-<hex>-NN and archived or
+# deleted when its kind finishes. The protected kinds (Agent, Environment,
+# MemoryStore, Vault) are deleted with krm.hfl.dev/deletion-policy: delete,
+# which the harness sets.
+secret: krm-live-anthropic      # JSON: {"apiKey": "sk-ant-..."}
+project: hfl-dev-514205
 target: api.anthropic.com
-kinds: []
+
+kinds:
+- kind: Agent
+  skip: "the API refuses to create an agent while the organization has no credit balance (HTTP 400 \"credit balance is too low\"), though making one runs no model; the test organization has none"
+  replaceSample: true
+  spec: {name: "{{name}}", model: {id: claude-haiku-5-5}, system: "Live test agent. Never run."}
+  change: {system: "Live test agent, changed. Never run."}
+
+- kind: Environment
+  replaceSample: true
+  spec: {name: "{{name}}", description: "live test"}
+  change: {description: "live test, changed"}
+
+- kind: Vault
+  replaceSample: true
+  spec: {display_name: "{{name}}"}
+  change: {display_name: "{{name}}-renamed"}
+
+- kind: VaultCredential
+  before:
+  - method: POST
+    path: /v1/vaults
+    headers: {anthropic-beta: managed-agents-2026-04-01}
+    body: {display_name: "{{name}}-vault"}
+    save: {vault: id}
+  after:
+  - {method: POST, path: "/v1/vaults/{{var:vault}}/archive", headers: {anthropic-beta: managed-agents-2026-04-01}, ok: [404]}
+  replaceSample: true
+  spec:
+    vaultId: "{{var:vault}}"
+    display_name: "{{name}}"
+    auth: {type: static_bearer, mcp_server_url: "https://mcp.example.com/{{name}}", token: not-a-real-token}
+  change: {display_name: "{{name}}-renamed"}
+
+- kind: MemoryStore
+  replaceSample: true
+  spec: {name: "{{name}}", description: "live test"}
+  change: {description: "live test, changed"}
+
+- kind: Memory
+  before:
+  - method: POST
+    path: /v1/memory_stores
+    headers: {anthropic-beta: managed-agents-2026-04-01}
+    body: {name: "{{name}}-store"}
+    save: {store: id}
+  after:
+  - {method: POST, path: "/v1/memory_stores/{{var:store}}/archive", headers: {anthropic-beta: managed-agents-2026-04-01}, ok: [404]}
+  replaceSample: true
+  spec: {memoryStoreId: "{{var:store}}", path: "/live/{{name}}.md", content: "first"}
+  change: {content: "second"}
+
+- kind: Deployment
+  skip: "the API refuses to create the agent a deployment needs while the organization has no credit balance (HTTP 400 \"credit balance is too low\"), though making one runs no model; the test organization has none"
+  before:
+  - method: POST
+    path: /v1/agents
+    headers: {anthropic-beta: managed-agents-2026-04-01}
+    body: {name: "{{name}}-agent", model: {id: claude-haiku-5-5}}
+    save: {agent: id}
+  - method: POST
+    path: /v1/environments
+    headers: {anthropic-beta: managed-agents-2026-04-01}
+    body: {name: "{{name}}-env"}
+    save: {env: id}
+  after:
+  - {method: DELETE, path: "/v1/environments/{{var:env}}", headers: {anthropic-beta: managed-agents-2026-04-01}, ok: [404]}
+  - {method: POST, path: "/v1/agents/{{var:agent}}/archive", headers: {anthropic-beta: managed-agents-2026-04-01}, ok: [404]}
+  replaceSample: true
+  # No schedule: manual only, so it never starts a session.
+  spec:
+    name: "{{name}}"
+    agent: {type: agent, id: "{{var:agent}}"}
+    environment_id: "{{var:env}}"
+    initial_events: [{type: user.message, content: [{type: text, text: "Never sent: this deployment has no schedule."}]}]
+  change: {description: "live test, changed"}

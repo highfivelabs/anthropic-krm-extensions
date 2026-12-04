@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: anthropic_beta_vault
     hfl.dev/api-path: POST /v1/vaults; GET /v1/vaults/{id}; POST /v1/vaults/{id}; DELETE /v1/vaults/{id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: vault.anthropic.hfl.dev
   scope: Namespaced

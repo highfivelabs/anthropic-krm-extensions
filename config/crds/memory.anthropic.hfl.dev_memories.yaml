@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: anthropic_beta_memory
     hfl.dev/api-path: POST /v1/memory_stores/{memory_store_id}/memories; GET /v1/memory_stores/{memory_store_id}/memories/{id}; POST /v1/memory_stores/{memory_store_id}/memories/{id}; DELETE /v1/memory_stores/{memory_store_id}/memories/{id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: memory.anthropic.hfl.dev
   scope: Namespaced
