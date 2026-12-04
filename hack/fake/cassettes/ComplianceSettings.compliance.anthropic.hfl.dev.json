@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/compliance_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/compliance_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/compliance_settings",
+      "body": "{\"state\":{\"type\":\"example-type\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"state\":{\"type\":\"example-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/compliance_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"state\":{\"type\":\"example-type\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/compliance_settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"state\":{\"type\":\"example-type\"}}\n"
+    }
+  ]
+}

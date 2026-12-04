@@ -1,0 +1,35 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/tunnels/example-tunnelId/certificates",
+      "body": "{\"ca_certificate_pem\":\"example-ca-certificate-pem\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":270000016}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tunnels/example-tunnelId/certificates/270000016",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000016}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tunnels/example-tunnelId/certificates/270000016/archive",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tunnels/example-tunnelId/certificates/270000016",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

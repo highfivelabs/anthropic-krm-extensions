@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/organizations/external_keys",
+      "body": "{\"provider_config\":{\"type\":\"aws\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":270000006,\"provider_config\":{\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_keys/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000006,\"provider_config\":{\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/external_keys/270000006",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_keys/270000006",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

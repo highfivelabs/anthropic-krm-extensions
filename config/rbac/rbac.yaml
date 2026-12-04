@@ -1,0 +1,207 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name (get), in the namespace of the object that names
+# them: it never lists or watches Secrets. Narrow the binding per
+# namespace if that is too broad.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager
+  namespace: anthropic-krm-extensions-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: anthropic-krm-extensions-manager
+rules:
+- apiGroups:
+  - agent.anthropic.hfl.dev
+  - claude.anthropic.hfl.dev
+  - compliance.anthropic.hfl.dev
+  - deployment.anthropic.hfl.dev
+  - environment.anthropic.hfl.dev
+  - external.anthropic.hfl.dev
+  - federation.anthropic.hfl.dev
+  - memory.anthropic.hfl.dev
+  - organization.anthropic.hfl.dev
+  - rbac.anthropic.hfl.dev
+  - service.anthropic.hfl.dev
+  - spend.anthropic.hfl.dev
+  - telemetry.anthropic.hfl.dev
+  - tunnel.anthropic.hfl.dev
+  - vault.anthropic.hfl.dev
+  - workspace.anthropic.hfl.dev
+  resources:
+  - agents
+  - claudetagbundletargets
+  - claudetagslackchannels
+  - claudetagslackworkspaces
+  - compliancesettingses
+  - deployments
+  - environments
+  - externalkeys
+  - federationissuers
+  - federationrules
+  - federationruleworkspaces
+  - memories
+  - memorystores
+  - organizationwebhooks
+  - rbacgroupmembers
+  - rbacgroups
+  - serviceaccounts
+  - spendlimits
+  - telemetrydestinations
+  - tunnelcertificates
+  - tunnels
+  - vaultcredentials
+  - vaults
+  - workspacemembers
+  - workspaces
+  - workspaceserviceaccounts
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - agent.anthropic.hfl.dev
+  - claude.anthropic.hfl.dev
+  - compliance.anthropic.hfl.dev
+  - deployment.anthropic.hfl.dev
+  - environment.anthropic.hfl.dev
+  - external.anthropic.hfl.dev
+  - federation.anthropic.hfl.dev
+  - memory.anthropic.hfl.dev
+  - organization.anthropic.hfl.dev
+  - rbac.anthropic.hfl.dev
+  - service.anthropic.hfl.dev
+  - spend.anthropic.hfl.dev
+  - telemetry.anthropic.hfl.dev
+  - tunnel.anthropic.hfl.dev
+  - vault.anthropic.hfl.dev
+  - workspace.anthropic.hfl.dev
+  resources:
+  - agents/status
+  - claudetagbundletargets/status
+  - claudetagslackchannels/status
+  - claudetagslackworkspaces/status
+  - compliancesettingses/status
+  - deployments/status
+  - environments/status
+  - externalkeys/status
+  - federationissuers/status
+  - federationrules/status
+  - federationruleworkspaces/status
+  - memories/status
+  - memorystores/status
+  - organizationwebhooks/status
+  - rbacgroupmembers/status
+  - rbacgroups/status
+  - serviceaccounts/status
+  - spendlimits/status
+  - telemetrydestinations/status
+  - tunnelcertificates/status
+  - tunnels/status
+  - vaultcredentials/status
+  - vaults/status
+  - workspacemembers/status
+  - workspaces/status
+  - workspaceserviceaccounts/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - agent.anthropic.hfl.dev
+  - claude.anthropic.hfl.dev
+  - compliance.anthropic.hfl.dev
+  - deployment.anthropic.hfl.dev
+  - environment.anthropic.hfl.dev
+  - external.anthropic.hfl.dev
+  - federation.anthropic.hfl.dev
+  - memory.anthropic.hfl.dev
+  - organization.anthropic.hfl.dev
+  - rbac.anthropic.hfl.dev
+  - service.anthropic.hfl.dev
+  - spend.anthropic.hfl.dev
+  - telemetry.anthropic.hfl.dev
+  - tunnel.anthropic.hfl.dev
+  - vault.anthropic.hfl.dev
+  - workspace.anthropic.hfl.dev
+  resources:
+  - agents/finalizers
+  - claudetagbundletargets/finalizers
+  - claudetagslackchannels/finalizers
+  - claudetagslackworkspaces/finalizers
+  - compliancesettingses/finalizers
+  - deployments/finalizers
+  - environments/finalizers
+  - externalkeys/finalizers
+  - federationissuers/finalizers
+  - federationrules/finalizers
+  - federationruleworkspaces/finalizers
+  - memories/finalizers
+  - memorystores/finalizers
+  - organizationwebhooks/finalizers
+  - rbacgroupmembers/finalizers
+  - rbacgroups/finalizers
+  - serviceaccounts/finalizers
+  - spendlimits/finalizers
+  - telemetrydestinations/finalizers
+  - tunnelcertificates/finalizers
+  - tunnels/finalizers
+  - vaultcredentials/finalizers
+  - vaults/finalizers
+  - workspacemembers/finalizers
+  - workspaces/finalizers
+  - workspaceserviceaccounts/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.anthropic.hfl.dev
+  resources:
+  - connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: anthropic-krm-extensions-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: anthropic-krm-extensions-manager
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: anthropic-krm-extensions-system

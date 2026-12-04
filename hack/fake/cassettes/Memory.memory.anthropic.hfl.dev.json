@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories",
+      "body": "{\"content\":\"example-content\",\"path\":\"example-path\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"example-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "body": "{\"content\":\"changed-content\",\"path\":\"example-path\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "body": "{\"content\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"hfl-live-drift\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "body": "{\"content\":\"changed-content\",\"path\":\"example-path\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"id\":270000010,\"path\":\"example-path\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory_stores/example-memoryStoreId/memories/270000010",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/organizations/federation_rules/example-federationRuleId/workspaces",
+      "body": "{\"workspace_id\":\"example-workspace-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"workspace_id\":\"example-workspace-id\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/federation_rules/example-federationRuleId/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"workspace_id\":\"example-workspace-id\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/federation_rules/example-federationRuleId/workspaces/example-workspace-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/federation_rules/example-federationRuleId/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}
