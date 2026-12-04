@@ -1,0 +1,16 @@
+anthropic-krm-extensions
+Copyright 2026 High Five Labs
+
+This repository's kinds are derived from Anthropic's Terraform provider and
+Go SDK (hack/gen/anthropic/derive.py):
+
+- terraform-provider-anthropic (https://github.com/anthropics/terraform-provider-anthropic),
+  Copyright 2026 Anthropic PBC, licensed under the Apache License, Version 2.0.
+  hack/gen/anthropic/provider.json holds facts and descriptions taken from its
+  resource models and schema; the field descriptions in hack/gen/kinds/,
+  types.yaml and config/crds/ come from that schema, some lines left out.
+
+- anthropic-sdk-go (https://github.com/anthropics/anthropic-sdk-go),
+  Copyright Anthropic PBC, licensed under the Apache License, Version 2.0
+  (v2 and later): the method, path
+  and anthropic-beta header of each API call.
