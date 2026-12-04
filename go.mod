@@ -4,7 +4,7 @@ go 1.27.0
 
 toolchain go1.27.4
 
-require github.com/highfivelabs/krm-rest-runtime v0.21.0
+require github.com/highfivelabs/krm-rest-runtime v0.22.0
 
 require (
 	cel.dev/expr v0.25.2 // indirect
