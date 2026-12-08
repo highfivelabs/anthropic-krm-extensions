@@ -79,8 +79,6 @@ spec:
 
                       Available values: "standard", "fast".'
                     type: string
-                required:
-                - id
               description:
                 description: Description of what the agent does.
                 type: string
@@ -319,6 +317,8 @@ spec:
               message: spec.model is required (or set it from spec.fieldRefs.model or spec.secretRefs.model)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: "!has(self.model) || has(self.model.id) || (has(self.fieldRefs) && 'model.id' in self.fieldRefs)"
+              message: spec.model.id is required (or set it from spec.fieldRefs.model.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
