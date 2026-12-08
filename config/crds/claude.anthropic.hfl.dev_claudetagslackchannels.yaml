@@ -58,9 +58,6 @@ spec:
                   workspace_id:
                     description: Slack's identifier for the workspace the channel is in, starting with `T`, such as `T0123ABCD`.
                     type: string
-                required:
-                - channel_id
-                - workspace_id
               settings:
                 type: object
                 properties:
@@ -138,6 +135,10 @@ spec:
               message: spec.settings is required (or set it from spec.fieldRefs.settings or spec.secretRefs.settings)
             - rule: has(self.slack) || (has(self.fieldRefs) && 'slack' in self.fieldRefs) || (has(self.secretRefs) && 'slack' in self.secretRefs)
               message: spec.slack is required (or set it from spec.fieldRefs.slack or spec.secretRefs.slack)
+            - rule: "!has(self.slack) || has(self.slack.channel_id) || (has(self.fieldRefs) && 'slack.channel_id' in self.fieldRefs)"
+              message: spec.slack.channel_id is required (or set it from spec.fieldRefs.slack.channel_id)
+            - rule: "!has(self.slack) || has(self.slack.workspace_id) || (has(self.fieldRefs) && 'slack.workspace_id' in self.fieldRefs)"
+              message: spec.slack.workspace_id is required (or set it from spec.fieldRefs.slack.workspace_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
