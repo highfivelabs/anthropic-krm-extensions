@@ -8,7 +8,6 @@ shape: crud
 fields:
   display_name:
     type: string
-    description: Optional human-readable name for the tunnel (1-255 characters).
 id: id
 create:
   method: POST

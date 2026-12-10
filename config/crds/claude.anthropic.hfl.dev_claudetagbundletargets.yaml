@@ -50,15 +50,11 @@ spec:
             properties:
               bundleId:
                 type: string
-                description: The Bundle's identifier, starting with `capp_`.
               type:
-                description: "Available values: \"slack_channel\", \"slack_workspace\"."
                 type: string
               slack_channel_id:
-                description: The identifier of the Slack channel to attach the Bundle to, starting with `slch_`. It is the channel object's `id`, not Slack's `channel_id`.
                 type: string
               slack_workspace_id:
-                description: The identifier of the Slack workspace to attach the Bundle to, starting with `slws_`.
                 type: string
               connectionRef:
                 type: object

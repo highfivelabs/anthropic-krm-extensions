@@ -8,15 +8,6 @@ shape: crud
 fields:
   endpoint_url:
     type: string
-    description: 'The base URL of your collector''s OTLP/HTTP endpoint, for example `https://gateway.example.com`.
-
-
-      The URL must use `https` and a hostname, not an IP address. The port, if given, must be 443. The
-      URL must not contain a query string, a fragment, or a username and password. At most 2,048 characters.
-
-
-      A path prefix, such as `/otlp`, is allowed. Don''t include the per-signal path (`/v1/traces`), because
-      the API appends it on delivery. If your collector takes traces on another path, also set `traces.endpoint_url`.'
   workspaces:
     type: object
     properties:
@@ -30,70 +21,25 @@ fields:
         type: array
         items:
           type: string
-        description: The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100.
-          Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the
-          IDs does not count. An archived workspace can't be added. One already on the list can stay,
-          but a replacement fails until you remove it from the configuration.
     required:
     - type
-    description: Which of the organization's workspaces the destination covers.
   display_name:
     type: string
-    description: Human-readable name for the destination. Optional. 1 to 255 characters.
   headers:
     type: object
     additionalProperties:
       type: string
-    description: 'Request headers that the API sends with every delivery, typically your collector''s
-      authentication header (for example `authorization`).
-
-
-      The API never returns the values. Reads show only `header_names`.
-
-
-      At most 20 headers. Names are at most 128 characters. Two names can''t differ only in case. Values
-      are printable ASCII, at most 4,096 characters, and can''t begin or end with a space. Names and values
-      together are at most 16,384 bytes.
-
-
-      Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with
-      `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`.'
   traces:
     type: object
     properties:
       content_mode:
         type: string
-        description: 'What the exported spans contain. Defaults to `metadata_only` on create.
-
-
-          On update, `null` sets `metadata_only`.
-
-
-          Available values: "metadata_only", "content".'
       enabled:
         type: boolean
-        description: Whether the destination receives traces. Defaults to true on create. It cannot be
-          null.
       endpoint_url:
         type: string
-        description: 'The full URL of your collector''s traces endpoint, for a collector that takes traces
-          on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
-
-
-
-          On create, `null` is the same as leaving it out. On update, `null` removes it. The API then
-          posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps
-          the registered headers.'
       max_content_bytes:
         type: integer
-        description: 'The most bytes of content that one exported span can contain, from 1 up to the API''s
-          maximum. `null` sets no bound, so only the API''s maximum applies.
-
-
-          On create, leaving it out is the same as `null`. The error for a value above the maximum states
-          the maximum.'
-    description: The settings for the traces that the destination receives. If you leave it out, every
-      setting takes its default.
 required:
 - endpoint_url
 - workspaces

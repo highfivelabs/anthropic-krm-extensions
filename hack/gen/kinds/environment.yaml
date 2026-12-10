@@ -8,23 +8,14 @@ shape: crud
 fields:
   name:
     type: string
-    description: Human-readable name for the environment
   description:
     type: string
-    description: Optional description of the environment
   metadata:
     type: object
     additionalProperties:
       type: string
-    description: User-provided metadata key-value pairs
   scope:
     type: string
-    description: 'The visibility scope for this environment. ''organization'' makes the environment visible
-      to all accounts. ''account'' restricts visibility to the owning account only. API organizations
-      support only ''organization''; ''account'' is rejected. If not specified, defaults based on organization
-      type.
-
-      Available values: "organization", "account".'
   config:
     type: object
     properties:
@@ -43,21 +34,14 @@ fields:
             - unrestricted
           allow_mcp_servers:
             type: boolean
-            description: Permits outbound access to MCP server endpoints configured on the agent, beyond
-              those listed in the `allowed_hosts` array. Defaults to `false`.
           allow_package_managers:
             type: boolean
-            description: Permits outbound access to public package registries (PyPI, npm, etc.) beyond
-              those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true`
-              when `packages` are specified.
           allowed_hosts:
             type: array
             items:
               type: string
-            description: Specifies domains the container can reach.
         required:
         - type
-        description: Network configuration policy. Omit on update to preserve the existing value.
       packages:
         type: object
         properties:
@@ -65,42 +49,30 @@ fields:
             type: array
             items:
               type: string
-            description: Ubuntu/Debian packages to install
           cargo:
             type: array
             items:
               type: string
-            description: Rust packages to install
           gem:
             type: array
             items:
               type: string
-            description: Ruby packages to install
           go:
             type: array
             items:
               type: string
-            description: Go packages to install
           npm:
             type: array
             items:
               type: string
-            description: Node.js packages to install
           pip:
             type: array
             items:
               type: string
-            description: Python packages to install
           type:
             type: string
-            description: 'Package configuration type
-
-              Available values: "packages".'
-        description: Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers`
-          to be `true`. Omit on update to preserve the existing value.
     required:
     - type
-    description: Environment configuration
 required:
 - name
 id: id

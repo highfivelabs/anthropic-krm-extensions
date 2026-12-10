@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               display_name:
-                description: Human-readable name for the vault. 1-255 characters.
                 type: string
               metadata:
-                description: Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
                 type: object
                 additionalProperties:
                   type: string

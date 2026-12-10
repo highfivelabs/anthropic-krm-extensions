@@ -9,12 +9,10 @@ shape: crud
 params:
   rbacGroupId:
     type: string
-    description: ID of the RBAC Group.
     placeholder: rbac_group_id
 fields:
   user_id:
     type: string
-    description: ID of the User.
 required:
 - user_id
 id: user_id

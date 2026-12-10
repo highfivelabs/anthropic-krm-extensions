@@ -8,20 +8,14 @@ shape: crud
 fields:
   url:
     type: string
-    description: The HTTPS URL that deliveries are sent to.
   enabled_events:
     type: array
     items:
       type: string
-    description: The event types to deliver to the endpoint. Must list at least one.
   description:
     type: string
-    description: Notes about the endpoint. Removing `description` from the configuration keeps the current
-      value; to clear it, set it to `""`.
   name:
     type: string
-    description: A short label for the endpoint. Removing `name` from the configuration keeps the current
-      value; to clear it, set it to `""`.
 required:
 - url
 - enabled_events

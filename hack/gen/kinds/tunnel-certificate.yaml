@@ -8,17 +8,10 @@ shape: crud
 params:
   tunnelId:
     type: string
-    description: ID of the tunnel (`tnl_...`).
     placeholder: tunnel_id
 fields:
   ca_certificate_pem:
     type: string
-    description: 'PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key
-      material. Maximum 8KB.
-
-
-      A tunnel with no certificate refuses MCP traffic, so set `lifecycle { create_before_destroy = true
-      }` to replace its only certificate without a gap.'
 required:
 - ca_certificate_pem
 writeOnly:
