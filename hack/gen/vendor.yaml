@@ -41,3 +41,30 @@ hardBlocks:
     directory.
   anthropic_beta_skill: >-
     As anthropic_skill.
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  OrganizationWebhook:
+    spec.name: A short label for the endpoint. Omitting it keeps the current value; "" clears it.
+    spec.description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.
+  ClaudeTagSlackWorkspace:
+    spec.settings.enabled: Setting null clears the stored value.
+    spec.settings.environment_id: Setting null clears the stored value.
+    spec.settings.guest_policy: Setting null clears the stored value.
+    spec.settings.instructions: Setting null clears the stored value. Blank text clears it too.
+    spec.settings.model: Setting null clears the stored value.
+    spec.settings.reply_mode: 'Accepted on a channel only: sending a value on a workspace is refused.'
+  ClaudeTagSlackChannel:
+    spec.settings.enabled: Setting null clears the stored value.
+    spec.settings.environment_id: Setting null clears the stored value.
+    spec.settings.guest_policy: Setting null clears the stored value.
+    spec.settings.instructions: Setting null clears the stored value. Blank text clears it too.
+    spec.settings.model: Setting null clears the stored value.
+    spec.settings.reply_mode: automatic, mention_only, always_awake or thread. Accepted on a channel only.
+  FederationRule:
+    spec.workspace_id: The workspace the rule is enabled in. Required unless applies_to_all_workspaces is true. Changing it disables the rule in the previous workspace; omitting it leaves the rule's workspaces unchanged.
+  Agent:
+    spec.model: 'An update replaces the whole model object: a sub-field left out of it is not carried over.'
+    spec.model.inference_geo: Where inference runs; unset, the workspace's default applies. Because model is replaced as a whole, leaving this out of an update clears it.
+    spec.model.effort: Omitted on create, the model's default applies; omitted on update, the stored level is kept.

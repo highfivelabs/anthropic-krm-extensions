@@ -56,8 +56,10 @@ spec:
                   type: string
               description:
                 type: string
+                description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.
               name:
                 type: string
+                description: A short label for the endpoint. Omitting it keeps the current value; "" clears it.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

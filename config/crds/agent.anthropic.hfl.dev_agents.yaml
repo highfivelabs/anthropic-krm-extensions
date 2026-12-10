@@ -62,10 +62,13 @@ spec:
                         type: string
                     required:
                     - type
+                    description: Omitted on create, the model's default applies; omitted on update, the stored level is kept.
                   inference_geo:
                     type: string
+                    description: Where inference runs; unset, the workspace's default applies. Because model is replaced as a whole, leaving this out of an update clears it.
                   speed:
                     type: string
+                description: "An update replaces the whole model object: a sub-field left out of it is not carried over."
               description:
                 type: string
               system:
