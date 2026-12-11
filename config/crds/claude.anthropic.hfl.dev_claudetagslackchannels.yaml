@@ -60,10 +60,8 @@ spec:
                 properties:
                   enabled:
                     type: boolean
-                    description: Setting null clears the stored value.
                   environment_id:
                     type: string
-                    description: Setting null clears the stored value.
                   guest_policy:
                     type: object
                     properties:
@@ -71,13 +69,11 @@ spec:
                         type: string
                     required:
                     - type
-                    description: Setting null clears the stored value.
                   instructions:
                     type: string
-                    description: Setting null clears the stored value. Blank text clears it too.
+                    description: Blank text clears the stored value.
                   model:
                     type: string
-                    description: Setting null clears the stored value.
                   reply_mode:
                     type: object
                     properties:
@@ -85,7 +81,7 @@ spec:
                         type: string
                     required:
                     - type
-                    description: "automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed: null is then refused, and otherwise does nothing."
+                    description: automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

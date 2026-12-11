@@ -50,19 +50,11 @@ describe:
     spec.description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.
     spec.enabled_events: Needs at least one entry.
   ClaudeTagSlackWorkspace:
-    spec.settings.enabled: Setting null clears the stored value.
-    spec.settings.environment_id: Setting null clears the stored value.
-    spec.settings.guest_policy: Setting null clears the stored value.
-    spec.settings.instructions: Setting null clears the stored value. Blank text clears it too.
-    spec.settings.model: Setting null clears the stored value.
-    spec.settings.reply_mode: 'For channels only: a value here is refused, and null does nothing.'
+    spec.settings.instructions: Blank text clears the stored value.
+    spec.settings.reply_mode: 'For channels only: a value here is refused.'
   ClaudeTagSlackChannel:
-    spec.settings.enabled: Setting null clears the stored value.
-    spec.settings.environment_id: Setting null clears the stored value.
-    spec.settings.guest_policy: Setting null clears the stored value.
-    spec.settings.instructions: Setting null clears the stored value. Blank text clears it too.
-    spec.settings.model: Setting null clears the stored value.
-    spec.settings.reply_mode: 'automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed: null is then refused, and otherwise does nothing.'
+    spec.settings.instructions: Blank text clears the stored value.
+    spec.settings.reply_mode: automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed.
   FederationRule:
     spec.workspace_id: The workspace the rule is enabled in. Required unless applies_to_all_workspaces is true. Changing it disables the rule in the previous workspace; omitting it leaves the rule's workspaces unchanged.
     spec.match.condition: A boolean CEL expression that can use only `claims`. One that is always true gets a 400.
