@@ -54,6 +54,7 @@ spec:
                 type: array
                 items:
                   type: string
+                description: Needs at least one entry.
               description:
                 type: string
                 description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.

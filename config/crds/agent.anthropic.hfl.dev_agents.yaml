@@ -68,6 +68,7 @@ spec:
                     description: Where inference runs; unset, the workspace's default applies. Because model is replaced as a whole, leaving this out of an update clears it.
                   speed:
                     type: string
+                    description: standard (the default) or fast. A model without fast mode is refused at create.
                 description: "An update replaces the whole model object: a sub-field left out of it is not carried over."
               description:
                 type: string

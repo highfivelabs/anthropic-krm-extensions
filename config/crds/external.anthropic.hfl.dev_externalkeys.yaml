@@ -50,6 +50,7 @@ spec:
             properties:
               user_profile_id:
                 type: string
+                description: Ties the key to one customer's user profile, for good. Leave it unset only for your own organization's key.
               provider_config:
                 type: object
                 properties:
@@ -73,6 +74,7 @@ spec:
                     type: string
                 required:
                 - type
+                description: On Claude Platform on AWS, editing this makes a new key in place of the old one.
               display_name:
                 type: string
               geo:

@@ -65,6 +65,7 @@ spec:
                       type: string
                   condition:
                     type: string
+                    description: A boolean CEL expression that can use only `claims`. One that is always true gets a 400.
                   subject_prefix:
                     type: string
               target:

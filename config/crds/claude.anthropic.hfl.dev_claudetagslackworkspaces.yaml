@@ -80,7 +80,7 @@ spec:
                         type: string
                     required:
                     - type
-                    description: "Accepted on a channel only: sending a value on a workspace is refused."
+                    description: "For channels only: a value here is refused, and null does nothing."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

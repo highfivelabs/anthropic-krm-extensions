@@ -85,7 +85,7 @@ spec:
                         type: string
                     required:
                     - type
-                    description: automatic, mention_only, always_awake or thread. Accepted on a channel only.
+                    description: "automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed: null is then refused, and otherwise does nothing."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
