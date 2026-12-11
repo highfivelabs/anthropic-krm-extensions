@@ -9,7 +9,6 @@ shape: crud
 fields:
   name:
     type: string
-    description: Name of the RBAC Group. Not uniqueness-enforced.
 required:
 - name
 id: id

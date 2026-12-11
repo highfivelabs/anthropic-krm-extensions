@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the RBAC Group. Not uniqueness-enforced.
                 type: string
               connectionRef:
                 type: object

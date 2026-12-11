@@ -49,14 +49,9 @@ spec:
             type: object
             properties:
               user_profile_id:
-                description: "ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID ca"
                 type: string
+                description: Ties the key to one customer's user profile, for good. Leave it unset only for your own organization's key.
               provider_config:
-                description: 'KMS provider identity and auth coordinates.
-
-
-
-                  On Claude Platform on AWS (`platform = "aws"`), a change replaces the key instead.'
                 type: object
                 properties:
                   type:
@@ -66,33 +61,23 @@ spec:
                     - azure
                     - gcp
                   kms_arn:
-                    description: Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key.
                     type: string
                   region:
-                    description: AWS region. Derived from `kms_arn` if omitted.
                     type: string
                   key_name:
-                    description: Full resource name of the Cloud KMS key.
                     type: string
                   tenant_id:
-                    description: Azure AD tenant ID.
                     type: string
                   vault_uri:
-                    description: Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`.
                     type: string
                   client_id:
-                    description: Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory.
                     type: string
                 required:
                 - type
+                description: On Claude Platform on AWS, editing this makes a new key in place of the old one.
               display_name:
-                description: Human-friendly display name.
                 type: string
               geo:
-                description: 'Data residency geo. Only `us` is supported.
-
-
-                  Available values: "us".'
                 type: string
               connectionRef:
                 type: object

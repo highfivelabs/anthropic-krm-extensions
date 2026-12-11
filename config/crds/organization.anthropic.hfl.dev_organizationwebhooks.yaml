@@ -49,19 +49,18 @@ spec:
             type: object
             properties:
               url:
-                description: The HTTPS URL that deliveries are sent to.
                 type: string
               enabled_events:
-                description: The event types to deliver to the endpoint. Must list at least one.
                 type: array
                 items:
                   type: string
+                description: Needs at least one entry.
               description:
-                description: Notes about the endpoint. Removing `description` from the configuration keeps the current value; to clear it, set it to `""`.
                 type: string
+                description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.
               name:
-                description: A short label for the endpoint. Removing `name` from the configuration keeps the current value; to clear it, set it to `""`.
                 type: string
+                description: A short label for the endpoint. Omitting it keeps the current value; "" clears it.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

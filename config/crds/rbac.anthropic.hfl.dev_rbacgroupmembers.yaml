@@ -50,9 +50,7 @@ spec:
             properties:
               rbacGroupId:
                 type: string
-                description: ID of the RBAC Group.
               user_id:
-                description: ID of the User.
                 type: string
               connectionRef:
                 type: object

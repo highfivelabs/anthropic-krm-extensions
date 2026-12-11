@@ -13,10 +13,6 @@ fields:
         type: string
     required:
     - type
-    description: 'Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the
-      object form; the response always returns the canonical object form.
-
-      Available values: "enabled", "disabled".'
 required:
 - state
 read:

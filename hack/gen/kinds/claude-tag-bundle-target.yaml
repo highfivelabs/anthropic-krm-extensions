@@ -8,19 +8,14 @@ shape: crud
 params:
   bundleId:
     type: string
-    description: The Bundle's identifier, starting with `capp_`.
     placeholder: bundle_id
 fields:
   type:
     type: string
-    description: 'Available values: "slack_channel", "slack_workspace".'
   slack_channel_id:
     type: string
-    description: The identifier of the Slack channel to attach the Bundle to, starting with `slch_`. It
-      is the channel object's `id`, not Slack's `channel_id`.
   slack_workspace_id:
     type: string
-    description: The identifier of the Slack workspace to attach the Bundle to, starting with `slws_`.
 required:
 - type
 id: id

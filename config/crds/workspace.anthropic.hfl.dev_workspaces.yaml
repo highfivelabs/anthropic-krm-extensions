@@ -49,54 +49,25 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the Workspace.
                 type: string
               tags:
-                description: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
                 type: object
                 additionalProperties:
                   type: string
               display_color:
-                description: Hex color code representing the Workspace in the Anthropic Console.
                 type: string
               external_key_id:
-                description: 'ID of the customer-managed encryption key (CMEK) configuration to use for this
-
-                  Workspace. Setting this field requires CMEK to be enabled for your
-
-                  organization. When set, data stored for this Workspace is encrypted with the
-
-                  referenced key. Create key configurations with the External Keys API. On
-
-                  Claude Platform on AWS the value for an AWS KMS key is the key''s ARN, and your
-
-                  organization''s own key mu'
                 type: string
               user_profile_id:
-                description: 'ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can''t be replaced or removed later; only deleting the user profile clears it.
-
-
-
-                  A workspace and its key must have the same user profile, or both have none.'
                 type: string
               data_residency:
-                description: "Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: \"us\"`, `allowed_inference_geos: \"unrestricted\"`, and `default_inference_geo: \"global\"`."
                 type: object
                 properties:
                   allowed_inference_geos:
-                    description: 'Permitted inference geo values. Defaults to ''unrestricted'' if omitted, which allows all geos. Use the string ''unrestricted'' to allow all geos, or a list of specific geos.
-
-                      Here the API value "unrestricted" is the one-element list `["unrestricted"]`.'
                     x-kubernetes-preserve-unknown-fields: true
                   default_inference_geo:
-                    description: 'Default inference geo applied when requests omit the parameter. Defaults to ''global'' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
-
-                      Available values: "global", "us".'
                     type: string
                   workspace_geo:
-                    description: 'Geographic region for workspace data storage. Immutable after creation. Defaults to ''us'' if omitted.
-
-                      Available values: "us".'
                     type: string
               connectionRef:
                 type: object

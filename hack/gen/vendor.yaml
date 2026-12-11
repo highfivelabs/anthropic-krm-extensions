@@ -41,3 +41,28 @@ hardBlocks:
     directory.
   anthropic_beta_skill: >-
     As anthropic_skill.
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  OrganizationWebhook:
+    spec.name: A short label for the endpoint. Omitting it keeps the current value; "" clears it.
+    spec.description: Notes on the endpoint. Omitting it keeps the current value; "" clears it.
+    spec.enabled_events: Needs at least one entry.
+  ClaudeTagSlackWorkspace:
+    spec.settings.instructions: Blank text clears the stored value.
+    spec.settings.reply_mode: 'For channels only: a value here is refused.'
+  ClaudeTagSlackChannel:
+    spec.settings.instructions: Blank text clears the stored value.
+    spec.settings.reply_mode: automatic, mention_only, always_awake or thread (channels only). A stored mode can be switched but not removed.
+  FederationRule:
+    spec.workspace_id: The workspace the rule is enabled in. Required unless applies_to_all_workspaces is true. Changing it disables the rule in the previous workspace; omitting it leaves the rule's workspaces unchanged.
+    spec.match.condition: A boolean CEL expression that can use only `claims`. One that is always true gets a 400.
+  Agent:
+    spec.model: 'An update replaces the whole model object: a sub-field left out of it is not carried over.'
+    spec.model.inference_geo: Where inference runs; unset, the workspace's default applies. Because model is replaced as a whole, leaving this out of an update clears it.
+    spec.model.effort: Omitted on create, the model's default applies; omitted on update, the stored level is kept.
+    spec.model.speed: standard (the default) or fast. A model without fast mode is refused at create.
+  ExternalKey:
+    spec.user_profile_id: Ties the key to one customer's user profile, for good. Leave it unset only for your own organization's key.
+    spec.provider_config: On Claude Platform on AWS, editing this makes a new key in place of the old one.

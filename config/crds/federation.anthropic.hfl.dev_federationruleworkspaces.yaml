@@ -50,9 +50,7 @@ spec:
             properties:
               federationRuleId:
                 type: string
-                description: ID of the federation rule.
               workspace_id:
-                description: Tagged ID of the workspace to enable this rule for.
                 type: string
               connectionRef:
                 type: object

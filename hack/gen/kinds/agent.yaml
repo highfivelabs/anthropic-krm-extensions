@@ -8,17 +8,11 @@ shape: crud
 fields:
   name:
     type: string
-    description: Human-readable name for the agent.
   model:
     type: object
     properties:
       id:
         type: string
-        description: 'The model that will power your agent.
-
-
-          See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and
-          options.'
       effort:
         type: object
         properties:
@@ -26,39 +20,20 @@ fields:
             type: string
         required:
         - type
-        description: 'How hard Claude works on each inference call. Accepts a bare level string (`"high"`)
-          or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting
-          it leaves the stored value unchanged.
-
-          Available values: "low", "medium", "high", "xhigh", "max".'
       inference_geo:
         type: string
-        description: Geographic region for model inference. When unset, requests fall through to the workspace's
-          default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo
-          clears it.
       speed:
         type: string
-        description: 'Inference speed mode. `fast` provides significantly faster output token generation
-          at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations
-          are rejected at create time.
-
-          Available values: "standard", "fast".'
     required:
     - id
-    description: Model identifier. Accepts the [model string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
-      e.g. `claude-opus-5-5`, or a `model_config` object for additional configuration control
   description:
     type: string
-    description: Description of what the agent does.
   system:
     type: string
-    description: System prompt for the agent.
   metadata:
     type: object
     additionalProperties:
       type: string
-    description: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512
-      chars.
   mcp_servers:
     type: array
     items:
@@ -70,15 +45,10 @@ fields:
           - url
         name:
           type: string
-          description: Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
         url:
           type: string
-          description: Endpoint URL for the MCP server.
       required:
       - type
-    description: MCP servers this agent connects to. Maximum 20. Names must be unique within the array.
-      Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected.
-      See the [MCP connector guide](https://platform.claude.com/docs/en/managed-agents/mcp-connector).
   multiagent:
     type: object
     properties:
@@ -100,22 +70,12 @@ fields:
               - self
             id:
               type: string
-              description: The `agent` ID.
             version:
               type: integer
-              description: The specific `agent` version to use. Omit to use the latest version. Must be
-                at least 1 if specified.
             model:
               type: string
-              description: A Claude model id. The model must be permitted as an advisor for this agent's
-                model.
           required:
           - type
-        description: Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is
-          an agent ID string, a versioned `{"type":"agent","id","version"}` reference, or `{"type":"self"}`
-          to allow recursive self-invocation. Entries must reference distinct agents (after resolving
-          `self` and string forms); at most one `self`. Referenced agents must exist, must not be archived,
-          and must not themselves have `multiagent` set (depth limit 1).
       advisor:
         type: object
         properties:
@@ -126,11 +86,8 @@ fields:
             - enabled
           model:
             type: string
-            description: A Claude model id. The model must be permitted as an advisor for this agent's
-              model.
         required:
         - type
-        description: Whether the session's primary thread can consult an advisor model. Defaults to disabled.
       subagents:
         type: object
         properties:
@@ -146,10 +103,6 @@ fields:
                 type: string
             required:
             - type
-            description: 'Whether the agent can define inline agents when it spawns session threads. Defaults
-              to enabled.
-
-              Available values: "enabled", "disabled".'
           predefined_agents:
             type: array
             items:
@@ -162,19 +115,12 @@ fields:
                   - self
                 id:
                   type: string
-                  description: The `agent` ID.
                 version:
                   type: integer
-                  description: The specific `agent` version to use. Omit to use the latest version. Must
-                    be at least 1 if specified.
               required:
               - type
-            description: Predefined agents that this agent can spawn as session threads. At most 20. Defaults
-              to null. Null and an empty list both mean no predefined agents. This list is separate from
-              `workflows.predefined_agents`, and an agent in one list is not added to the other.
         required:
         - type
-        description: Whether the agent can spawn session threads. Defaults to enabled.
       workflows:
         type: object
         properties:
@@ -190,7 +136,6 @@ fields:
                 type: string
             required:
             - type
-            description: 'Available values: "enabled", "disabled".'
           predefined_agents:
             type: array
             items:
@@ -203,19 +148,14 @@ fields:
                   - self
                 id:
                   type: string
-                  description: The `agent` ID.
                 version:
                   type: integer
-                  description: The specific `agent` version to use. Omit to use the latest version. Must
-                    be at least 1 if specified.
               required:
               - type
         required:
         - type
-        description: Whether the agent can start workflow runs. Defaults to enabled.
     required:
     - type
-    description: Multiagent orchestration configuration.
   skills:
     type: array
     items:
@@ -228,21 +168,16 @@ fields:
           - custom
         skill_id:
           type: string
-          description: Identifier of the Anthropic skill (e.g., "xlsx").
         version:
           type: string
-          description: Version to pin. Defaults to latest if omitted.
       required:
       - type
-    description: Skills available to the agent.
   tools:
     type: array
     items:
       type: object
       x-kubernetes-preserve-unknown-fields: true
       description: 'One of type: agent_toolset_20260401, type: custom, type: mcp_toolset.'
-    description: Tool configurations available to the agent. Maximum of 256 tools across all toolsets
-      allowed.
   execution_identity:
     type: object
     properties:
@@ -253,12 +188,8 @@ fields:
         - service_account
       role_arn:
         type: string
-        description: The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maximum
-          2048 characters.
     required:
     - type
-    description: 'Execution principal for runs of this agent. Omitting it, sending null, or sending `{"type":
-      "service_account"}` stores the default.'
 required:
 - name
 - model

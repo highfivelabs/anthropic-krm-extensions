@@ -8,11 +8,8 @@ shape: crud
 fields:
   environment_id:
     type: string
-    description: ID of the `environment` defining the container configuration for sessions created from
-      this deployment.
   name:
     type: string
-    description: Human-readable name for the deployment.
   agent:
     type: object
     properties:
@@ -22,37 +19,26 @@ fields:
         - agent
       id:
         type: string
-        description: The `agent` ID.
       version:
         type: integer
-        description: The agent version to deploy. If you omit it, the deployment pins the latest version
-          when it is created or `id` changes.
     required:
     - type
-    description: Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`.
-      The agent must exist and not be archived.
   initial_events:
     type: array
     items:
       type: object
       x-kubernetes-preserve-unknown-fields: true
       description: 'One of type: system.message, type: user.define_outcome, type: user.message.'
-    description: Events to send to each session immediately after creation. At least 1, maximum 50.
   description:
     type: string
-    description: Description of what the deployment does.
   metadata:
     type: object
     additionalProperties:
       type: string
-    description: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512
-      chars.
   vault_ids:
     type: array
     items:
       type: string
-    description: Vault IDs for stored credentials the agent can use during sessions created from this
-      deployment. Maximum 50.
   budget:
     type: object
     properties:
@@ -65,26 +51,13 @@ fields:
         properties:
           amount:
             type: string
-            description: 'Amount in minor units of the currency, as an integer decimal string with no
-              leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so
-              no float rounding is ever applied.'
           currency:
             type: string
-            description: 'Uppercase ISO-4217 currency code. `USD` is the only currency currently supported;
-              the accepted set is closed and grows only when a new currency is priced.
-
-              Available values: "USD".'
         required:
         - amount
         - currency
-        description: Maximum list cost the session may accrue. List price is used regardless of any negotiated
-          discount, so the cap fires at or before the actual charge.
     required:
     - type
-    description: Enforced spend ceiling stamped onto each session created from this deployment, copied
-      at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have
-      a public list price, or the request is rejected; a multiagent roster is re-validated in full when
-      each fire copies the cap, which fails closed the same way.
   resources:
     type: array
     items:
@@ -98,11 +71,8 @@ fields:
           - memory_store
         url:
           type: string
-          description: Github URL of the repository
         authorization_token:
           type: string
-          description: GitHub authorization token used to clone the repository. Required for private repositories;
-            optional for public ones.
         checkout:
           type: object
           properties:
@@ -113,37 +83,22 @@ fields:
               - commit
             name:
               type: string
-              description: Branch name to check out.
             sha:
               type: string
-              description: Full commit SHA to check out.
           required:
           - type
-          description: Branch or commit to check out. Defaults to the repository's default branch.
         mount_path:
           type: string
-          description: Mount path in the container. Defaults to `/workspace/<repo-name>`.
         file_id:
           type: string
-          description: ID of a previously uploaded file.
         memory_store_id:
           type: string
-          description: The memory store ID (memstore_...). Must belong to the caller's organization and
-            workspace.
         access:
           type: string
-          description: 'Access mode for the mounted store. Defaults to read_write. read_only mounts the
-            store as a read-only filesystem.
-
-            Available values: "read_write", "read_only".'
         instructions:
           type: string
-          description: Per-attachment guidance for the agent on how to use this store. Rendered into the
-            memory section of the system prompt. Max 4096 chars.
       required:
       - type
-    description: Resources (e.g. repositories, files) to mount into each session's container. Maximum
-      500.
   schedule:
     type: object
     properties:
@@ -153,18 +108,10 @@ fields:
         - cron
       expression:
         type: string
-        description: '5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g.,
-          "0 9 * * 1-5" for weekdays at 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended
-          cron syntax - seconds or year fields, and the special characters L, W, #, and ? - is not supported,
-          nor are predefined shortcuts (@daily).'
       timezone:
         type: string
-        description: Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). Validated
-          against the IANA timezone database.
     required:
     - type
-    description: Optional recurring cron schedule. When present, the deployment fires automatically. Both
-      expression and timezone are required when schedule is set.
 required:
 - environment_id
 - name

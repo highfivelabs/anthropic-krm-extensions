@@ -49,9 +49,6 @@ spec:
             type: object
             properties:
               state:
-                description: 'Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-
-                  Available values: "enabled", "disabled".'
                 type: object
                 properties:
                   type:

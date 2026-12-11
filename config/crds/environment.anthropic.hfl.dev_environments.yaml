@@ -49,23 +49,16 @@ spec:
             type: object
             properties:
               name:
-                description: Human-readable name for the environment
                 type: string
               description:
-                description: Optional description of the environment
                 type: string
               metadata:
-                description: User-provided metadata key-value pairs
                 type: object
                 additionalProperties:
                   type: string
               scope:
-                description: 'The visibility scope for this environment. ''organization'' makes the environment visible to all accounts. ''account'' restricts visibility to the owning account only. API organizations support only ''organization''; ''account'' is rejected. If not specified, defaults based on organization type.
-
-                  Available values: "organization", "account".'
                 type: string
               config:
-                description: Environment configuration
                 type: object
                 properties:
                   type:
@@ -74,7 +67,6 @@ spec:
                     - cloud
                     - self_hosted
                   networking:
-                    description: Network configuration policy. Omit on update to preserve the existing value.
                     type: object
                     properties:
                       type:
@@ -83,56 +75,43 @@ spec:
                         - limited
                         - unrestricted
                       allow_mcp_servers:
-                        description: Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
                         type: boolean
                       allow_package_managers:
-                        description: Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
                         type: boolean
                       allowed_hosts:
-                        description: Specifies domains the container can reach.
                         type: array
                         items:
                           type: string
                     required:
                     - type
                   packages:
-                    description: Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers` to be `true`. Omit on update to preserve the existing value.
                     type: object
                     properties:
                       apt:
-                        description: Ubuntu/Debian packages to install
                         type: array
                         items:
                           type: string
                       cargo:
-                        description: Rust packages to install
                         type: array
                         items:
                           type: string
                       gem:
-                        description: Ruby packages to install
                         type: array
                         items:
                           type: string
                       go:
-                        description: Go packages to install
                         type: array
                         items:
                           type: string
                       npm:
-                        description: Node.js packages to install
                         type: array
                         items:
                           type: string
                       pip:
-                        description: Python packages to install
                         type: array
                         items:
                           type: string
                       type:
-                        description: 'Package configuration type
-
-                          Available values: "packages".'
                         type: string
                 required:
                 - type

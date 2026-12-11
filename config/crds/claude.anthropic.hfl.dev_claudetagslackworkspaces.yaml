@@ -50,20 +50,14 @@ spec:
             properties:
               slackWorkspaceId:
                 type: string
-                description: The workspace's identifier, starting with `slws_`.
               settings:
                 type: object
                 properties:
                   enabled:
-                    description: Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it.
                     type: boolean
                   environment_id:
-                    description: "The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it."
                     type: string
                   guest_policy:
-                    description: 'What Claude does in a channel while a Slack guest is in it. Null clears it.
-
-                      Available values: "allow", "restrict", "channel_only".'
                     type: object
                     properties:
                       type:
@@ -71,19 +65,18 @@ spec:
                     required:
                     - type
                   instructions:
-                    description: Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
                     type: string
+                    description: Blank text clears the stored value.
                   model:
-                    description: "The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it."
                     type: string
                   reply_mode:
-                    description: "How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never"
                     type: object
                     properties:
                       type:
                         type: string
                     required:
                     - type
+                    description: "For channels only: a value here is refused."
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -8,12 +8,10 @@ shape: crud
 params:
   federationRuleId:
     type: string
-    description: ID of the federation rule.
     placeholder: federation_rule_id
 fields:
   workspace_id:
     type: string
-    description: Tagged ID of the workspace to enable this rule for.
 required:
 - workspace_id
 id: workspace_id
