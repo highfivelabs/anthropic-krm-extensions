@@ -20,6 +20,8 @@ resources:
 - rbac.anthropic.hfl.dev_rbacgroupmembers.yaml
 - rbac.anthropic.hfl.dev_rbacgroups.yaml
 - service.anthropic.hfl.dev_serviceaccounts.yaml
+- skill.anthropic.hfl.dev_betaskills.yaml
+- skill.anthropic.hfl.dev_skills.yaml
 - spend.anthropic.hfl.dev_spendlimits.yaml
 - telemetry.anthropic.hfl.dev_telemetrydestinations.yaml
 - tunnel.anthropic.hfl.dev_tunnelcertificates.yaml

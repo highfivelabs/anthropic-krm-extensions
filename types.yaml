@@ -43,6 +43,63 @@ kinds:
     model:
       id: claude-opus-5-5
   readiness: fake
+- kind: BetaSkill
+  group: skill.anthropic.hfl.dev
+  version: v1alpha1
+  plural: betaskills
+  shape: crud
+  create:
+    method: POST
+    path: /v1/skills
+    headers:
+      anthropic-version: '2026-10-21'
+  read:
+    method: GET
+    path: /v1/skills/{id}
+    headers:
+      anthropic-version: '2026-10-21'
+  update:
+    method: POST
+    path: /v1/skills/{id}/versions
+    headers:
+      anthropic-version: '2026-10-21'
+    readAfter: true
+  delete:
+    method: DELETE
+    path: /v1/skills/{id}
+    headers:
+      anthropic-version: '2026-10-21'
+  id:
+    param: id
+    from: id
+  protect: Deleting the Skill also deletes all its published versions.
+  multipart:
+    directories:
+      files: files[]
+  writeOnly:
+  - files
+  createOnly:
+  - display_name
+  terraform:
+  - anthropic_beta_skill
+  sample:
+    display_name: Example skill
+    files:
+    - name: example/SKILL.md
+      content: '---
+
+        name: example
+
+        description: Summarizes a short note.
+
+        ---
+
+        Summarize the note in one sentence.
+
+        '
+    - name: example/references/style.txt
+      content: Use plain language.
+  readiness: fake
 - kind: ClaudeTagBundleTarget
   group: claude.anthropic.hfl.dev
   version: v1alpha1
@@ -556,6 +613,63 @@ kinds:
   - anthropic_service_account
   sample:
     name: example-name
+  readiness: fake
+- kind: Skill
+  group: skill.anthropic.hfl.dev
+  version: v1alpha1
+  plural: skills
+  shape: crud
+  create:
+    method: POST
+    path: /v1/skills
+    headers:
+      anthropic-version: '2026-10-21'
+  read:
+    method: GET
+    path: /v1/skills/{id}
+    headers:
+      anthropic-version: '2026-10-21'
+  update:
+    method: POST
+    path: /v1/skills/{id}/versions
+    headers:
+      anthropic-version: '2026-10-21'
+    readAfter: true
+  delete:
+    method: DELETE
+    path: /v1/skills/{id}
+    headers:
+      anthropic-version: '2026-10-21'
+  id:
+    param: id
+    from: id
+  protect: Deleting the Skill also deletes all its published versions.
+  multipart:
+    directories:
+      files: files[]
+  writeOnly:
+  - files
+  createOnly:
+  - display_name
+  terraform:
+  - anthropic_skill
+  sample:
+    display_name: Example skill
+    files:
+    - name: example/SKILL.md
+      content: '---
+
+        name: example
+
+        description: Summarizes a short note.
+
+        ---
+
+        Summarize the note in one sentence.
+
+        '
+    - name: example/references/style.txt
+      content: Use plain language.
   readiness: fake
 - kind: SpendLimit
   group: spend.anthropic.hfl.dev

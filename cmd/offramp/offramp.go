@@ -24,13 +24,14 @@ type tfmap struct {
 }
 
 type typeMap struct {
-	Kind       string            `json:"kind"`
-	APIVersion string            `json:"apiVersion"`
-	Shape      string            `json:"shape"`
-	Protected  bool              `json:"protected"`
-	ID         string            `json:"id"`
-	Params     map[string]string `json:"params"`
-	Fields     map[string]*entry `json:"fields"`
+	Kind        string            `json:"kind"`
+	APIVersion  string            `json:"apiVersion"`
+	Shape       string            `json:"shape"`
+	Protected   bool              `json:"protected"`
+	ID          string            `json:"id"`
+	Params      map[string]string `json:"params"`
+	Fields      map[string]*entry `json:"fields"`
+	Directories []string          `json:"directories"`
 	// Unreadable: the spec's dotted paths no read returns (the kind's
 	// writeOnly), whose values only a write can make sure of.
 	Unreadable []string `json:"unreadable"`
@@ -233,6 +234,10 @@ func convert(m *tfmap, rs []resource, opts options) *result {
 				spec[e.JSON] = w
 			}
 		}
+		if field := incompleteDirectory(spec, tm.Directories); field != "" {
+			res.Skipped = append(res.Skipped, r.Address+": "+field+" needs every file path and its inline contents; add the directory to a manifest by hand")
+			continue
+		}
 		for attr, field := range tm.Params {
 			if v, ok := r.Values[attr].(string); ok && v != "" {
 				spec[field] = v
@@ -287,6 +292,23 @@ func convert(m *tfmap, rs []resource, opts options) *result {
 		link(m, rs, res)
 	}
 	return res
+}
+
+func incompleteDirectory(spec map[string]any, fields []string) string {
+	for _, field := range fields {
+		files, _ := spec[field].([]any)
+		if len(files) == 0 {
+			return field
+		}
+		for _, file := range files {
+			f, _ := file.(map[string]any)
+			name, _ := f["name"].(string)
+			if _, ok := f["content"].(string); name == "" || !ok {
+				return field
+			}
+		}
+	}
+	return ""
 }
 
 // wire turns a Terraform value into the API's own JSON for node n; path is

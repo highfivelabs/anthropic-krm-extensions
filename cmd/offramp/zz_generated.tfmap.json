@@ -2066,6 +2066,51 @@
    "shape": "crud",
    "unreadable": []
   },
+  "anthropic_beta_skill": {
+   "apiVersion": "skill.anthropic.hfl.dev/v1alpha1",
+   "directories": [
+    "files"
+   ],
+   "fields": {
+    "display_name": {
+     "json": "display_name",
+     "node": {
+      "t": "s"
+     }
+    },
+    "file": {
+     "json": "files",
+     "node": {
+      "of": {
+       "fields": {
+        "content": {
+         "json": "content",
+         "node": {
+          "t": "s"
+         }
+        },
+        "path": {
+         "json": "name",
+         "node": {
+          "t": "s"
+         }
+        }
+       },
+       "t": "obj"
+      },
+      "t": "list"
+     }
+    }
+   },
+   "id": "id",
+   "kind": "BetaSkill",
+   "params": {},
+   "protected": true,
+   "shape": "crud",
+   "unreadable": [
+    "files"
+   ]
+  },
   "anthropic_beta_spend_limit": {
    "apiVersion": "spend.anthropic.hfl.dev/v1alpha1",
    "fields": {
@@ -2981,6 +3026,51 @@
    "protected": true,
    "shape": "crud",
    "unreadable": []
+  },
+  "anthropic_skill": {
+   "apiVersion": "skill.anthropic.hfl.dev/v1alpha1",
+   "directories": [
+    "files"
+   ],
+   "fields": {
+    "display_name": {
+     "json": "display_name",
+     "node": {
+      "t": "s"
+     }
+    },
+    "file": {
+     "json": "files",
+     "node": {
+      "of": {
+       "fields": {
+        "content": {
+         "json": "content",
+         "node": {
+          "t": "s"
+         }
+        },
+        "path": {
+         "json": "name",
+         "node": {
+          "t": "s"
+         }
+        }
+       },
+       "t": "obj"
+      },
+      "t": "list"
+     }
+    }
+   },
+   "id": "id",
+   "kind": "Skill",
+   "params": {},
+   "protected": true,
+   "shape": "crud",
+   "unreadable": [
+    "files"
+   ]
   },
   "anthropic_workspace": {
    "apiVersion": "workspace.anthropic.hfl.dev/v1alpha1",

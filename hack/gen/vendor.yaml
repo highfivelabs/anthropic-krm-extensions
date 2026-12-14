@@ -17,10 +17,6 @@ terraform:
   prefix: anthropic
   gaps: terraform-gaps.json
 specs: []
-# The report's words for where field descriptions come from.
-descriptionSource: >-
-  from Anthropic's Terraform provider's schema (anthropics/terraform-provider-anthropic,
-  Apache-2.0; hack/gen/anthropic/derive.py), its lines about Terraform's own workflow left out
 # Kinds written by hack/gen/anthropic/derive.py (hack/gen/kinds/*.yaml).
 handwritten: {dir: kinds}
 # Terraform types that are not kinds yet (README "Not covered", generated).
@@ -34,14 +30,6 @@ hardBlocks:
     On Amazon Bedrock, as anthropic_beta_bedrock_agent.
   anthropic_beta_bedrock_memory_store: >-
     On Amazon Bedrock, as anthropic_beta_bedrock_agent.
-  anthropic_skill: >-
-    A skill is made by uploading its directory as multipart files (POST
-    /v1/skills, files[] with their paths), and changed by uploading a new
-    version; the manager's multipart bodies take single file fields, not a
-    directory.
-  anthropic_beta_skill: >-
-    As anthropic_skill.
-
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
@@ -66,3 +54,11 @@ describe:
   ExternalKey:
     spec.user_profile_id: Ties the key to one customer's user profile, for good. Leave it unset only for your own organization's key.
     spec.provider_config: On Claude Platform on AWS, editing this makes a new key in place of the old one.
+  Skill:
+    spec.files: Complete upload. All file names start with the same directory, which must contain SKILL.md. Editing the files publishes a new version.
+    spec.files[].name: Relative path including the top-level directory, such as example/references/style.txt.
+    spec.display_name: Display label set when creating the Skill.
+  BetaSkill:
+    spec.files: Complete upload. All file names start with the same directory, which must contain SKILL.md. Editing the files publishes a new version.
+    spec.files[].name: Relative path including the top-level directory, such as example/references/style.txt.
+    spec.display_name: Display label set when creating the Skill.

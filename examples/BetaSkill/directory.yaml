@@ -1,0 +1,18 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: skill.anthropic.hfl.dev/v1alpha1
+kind: BetaSkill
+metadata:
+  name: beta-summarizer
+spec:
+  display_name: Note summarizer
+  files:
+  - name: summarizer/SKILL.md
+    content: |
+      ---
+      name: summarizer
+      description: Summarizes a short note.
+      ---
+      Summarize the note in one sentence.
+  - name: summarizer/references/style.txt
+    content: Use plain language.
