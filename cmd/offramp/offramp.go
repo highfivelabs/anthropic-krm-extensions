@@ -234,8 +234,8 @@ func convert(m *tfmap, rs []resource, opts options) *result {
 				spec[e.JSON] = w
 			}
 		}
-		if field := incompleteDirectory(spec, tm.Directories); field != "" {
-			res.Skipped = append(res.Skipped, r.Address+": "+field+" needs every file path and its inline contents; add the directory to a manifest by hand")
+		if err := checkDirectoryContents(spec, tm.Directories); err != nil {
+			res.Skipped = append(res.Skipped, r.Address+": "+err.Error()+". Add the complete directory to a manifest by hand")
 			continue
 		}
 		for attr, field := range tm.Params {
@@ -294,21 +294,24 @@ func convert(m *tfmap, rs []resource, opts options) *result {
 	return res
 }
 
-func incompleteDirectory(spec map[string]any, fields []string) string {
+func checkDirectoryContents(spec map[string]any, fields []string) error {
 	for _, field := range fields {
 		files, _ := spec[field].([]any)
 		if len(files) == 0 {
-			return field
+			return fmt.Errorf("%s needs at least one file with inline content", field)
 		}
-		for _, file := range files {
+		for i, file := range files {
 			f, _ := file.(map[string]any)
 			name, _ := f["name"].(string)
-			if _, ok := f["content"].(string); name == "" || !ok {
-				return field
+			if name == "" {
+				return fmt.Errorf("%s[%d] is missing its file path", field, i)
+			}
+			if _, ok := f["content"].(string); !ok {
+				return fmt.Errorf("%s file %q has no inline content in state", field, name)
 			}
 		}
 	}
-	return ""
+	return nil
 }
 
 // wire turns a Terraform value into the API's own JSON for node n; path is

@@ -67,7 +67,7 @@ spec:
                       type: string
                   required:
                   - name
-                description: Complete upload. All file names start with the same directory, which must contain SKILL.md. Editing the files publishes a new version.
+                description: Complete upload. All file names start with the same directory, which must contain SKILL.md. Editing the files publishes a new version. Anthropic returns metadata for Skills, so the controller cannot detect file changes made outside Kubernetes.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -530,7 +530,7 @@ func TestSkillFilesFromState(t *testing.T) {
 
 			r.Values["file"].([]any)[1] = map[string]any{"path": "example/references/info.txt", "source": "info.txt"}
 			res = convert(m, []resource{r}, options{})
-			if len(res.Objects) != 0 || len(res.Skipped) != 1 || !strings.Contains(res.Skipped[0], "inline") {
+			if len(res.Objects) != 0 || len(res.Skipped) != 1 || !strings.Contains(res.Skipped[0], "example/references/info.txt") {
 				t.Fatalf("incomplete directory was not reported: %+v", res)
 			}
 		})

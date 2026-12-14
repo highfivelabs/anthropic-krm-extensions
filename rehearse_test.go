@@ -40,7 +40,11 @@ func TestEveryKindRehearsal(t *testing.T) {
 		if k.Kind != "Skill" && k.Kind != "BetaSkill" {
 			continue
 		}
-		files := append([]any(nil), k.Sample["files"].([]any)...)
+		sample, ok := k.Sample["files"].([]any)
+		if !ok || len(sample) < 2 {
+			t.Fatalf("%s rehearsal needs a Skill document and a reference file", k.Kind)
+		}
+		files := append([]any(nil), sample...)
 		files[1] = map[string]any{
 			"name": "example/references/style.txt", "content": "Keep the answer to one sentence.",
 		}
