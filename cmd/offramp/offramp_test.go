@@ -503,3 +503,36 @@ func ready(obj *unstructured.Unstructured) bool {
 	}
 	return false
 }
+
+func TestSkillFilesFromState(t *testing.T) {
+	m, _ := load(t)
+	for _, typ := range []string{"anthropic_skill", "anthropic_beta_skill"} {
+		t.Run(typ, func(t *testing.T) {
+			r := resource{Address: typ + ".example", Type: typ, Values: map[string]any{
+				"id": "skill_123",
+				"file": []any{
+					map[string]any{"path": "example/SKILL.md", "content": "instructions"},
+					map[string]any{"path": "example/references/info.txt", "content": ""},
+				},
+			}}
+			res := convert(m, []resource{r}, options{})
+			if len(res.Objects) != 1 {
+				t.Fatalf("expected an adoptable Skill, skipped %v", res.Skipped)
+			}
+			spec := res.Objects[0].Doc["spec"].(map[string]any)
+			want := []any{
+				map[string]any{"name": "example/SKILL.md", "content": "instructions"},
+				map[string]any{"name": "example/references/info.txt", "content": ""},
+			}
+			if !reflect.DeepEqual(spec["files"], want) {
+				t.Fatalf("files = %#v, want %#v", spec["files"], want)
+			}
+
+			r.Values["file"].([]any)[1] = map[string]any{"path": "example/references/info.txt", "source": "info.txt"}
+			res = convert(m, []resource{r}, options{})
+			if len(res.Objects) != 0 || len(res.Skipped) != 1 || !strings.Contains(res.Skipped[0], "example/references/info.txt") {
+				t.Fatalf("incomplete directory was not reported: %+v", res)
+			}
+		})
+	}
+}

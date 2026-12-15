@@ -20,6 +20,8 @@
 #   sample:    a valid spec for the fake tests, where the generated one from
 #              the required fields is not
 #   forget:    crud with no delete: why
+#   skillUpload: the multipart files for a Skill and its versions
+#   model:     root model for a resource with no MarshalJSON method
 #   noUpdate:  leave out the provider's update call (the comment says why)
 #
 # Types with no kind are in vendor.yaml's hardBlocks, with the reason.
@@ -130,3 +132,30 @@ kinds:
   ClaudeTagBundleTarget:
     terraform: [anthropic_beta_claude_tag_bundle_target]
     group: claude
+
+  # ---- Skills
+  Skill:
+    terraform: [anthropic_skill]
+    model: SkillModel
+    group: skill
+    skillUpload: true
+    createOnly: [display_name]
+    sample: &skill-sample
+      display_name: Example skill
+      files:
+      - name: example/SKILL.md
+        content: |
+          ---
+          name: example
+          description: Summarizes a short note.
+          ---
+          Summarize the note in one sentence.
+      - name: example/references/style.txt
+        content: Use plain language.
+  BetaSkill:
+    terraform: [anthropic_beta_skill]
+    model: BetaSkillModel
+    group: skill
+    skillUpload: true
+    createOnly: [display_name]
+    sample: *skill-sample

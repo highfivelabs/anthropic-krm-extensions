@@ -27,6 +27,7 @@ rules:
   - organization.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
+  - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
@@ -34,6 +35,7 @@ rules:
   - workspace.anthropic.hfl.dev
   resources:
   - agents
+  - betaskills
   - claudetagbundletargets
   - claudetagslackchannels
   - claudetagslackworkspaces
@@ -50,6 +52,7 @@ rules:
   - rbacgroupmembers
   - rbacgroups
   - serviceaccounts
+  - skills
   - spendlimits
   - telemetrydestinations
   - tunnelcertificates
@@ -77,6 +80,7 @@ rules:
   - organization.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
+  - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
@@ -84,6 +88,7 @@ rules:
   - workspace.anthropic.hfl.dev
   resources:
   - agents/status
+  - betaskills/status
   - claudetagbundletargets/status
   - claudetagslackchannels/status
   - claudetagslackworkspaces/status
@@ -100,6 +105,7 @@ rules:
   - rbacgroupmembers/status
   - rbacgroups/status
   - serviceaccounts/status
+  - skills/status
   - spendlimits/status
   - telemetrydestinations/status
   - tunnelcertificates/status
@@ -125,6 +131,7 @@ rules:
   - organization.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
+  - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
@@ -132,6 +139,7 @@ rules:
   - workspace.anthropic.hfl.dev
   resources:
   - agents/finalizers
+  - betaskills/finalizers
   - claudetagbundletargets/finalizers
   - claudetagslackchannels/finalizers
   - claudetagslackworkspaces/finalizers
@@ -148,6 +156,7 @@ rules:
   - rbacgroupmembers/finalizers
   - rbacgroups/finalizers
   - serviceaccounts/finalizers
+  - skills/finalizers
   - spendlimits/finalizers
   - telemetrydestinations/finalizers
   - tunnelcertificates/finalizers

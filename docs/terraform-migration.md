@@ -57,7 +57,7 @@ you choose to manage it. Applying the manifests writes nothing to Anthropic.
   (`auth: {type: static_bearer, ...}`). A JSON-string attribute
   (`input_schema`) becomes the JSON value. The provider's own settings
   (`deletion_protection`, `*_wo_version`) are not spec fields.
-- **Deletion protection.** It carries over. The eleven protected kinds
+- **Deletion protection.** It carries over. The thirteen protected kinds
   delete only with `krm.hfl.dev/deletion-policy: delete`, the provider's
   `deletion_protection = false`. Where the state has it set to false, the
   object gets that annotation. Otherwise it is protected, as it was in
@@ -77,9 +77,12 @@ you choose to manage it. Applying the manifests writes nothing to Anthropic.
   Ready False with reason `Unverifiable`, because Terraform's state has no
   `krm.hfl.dev/adopt-applied-hash` to vouch for them. The first managed
   reconcile writes them once, with the values the spec holds.
-- **No kind.** Bedrock agents, memories and memory stores, and skills have
-  no kind (README, "Not covered"). The report lists them as skipped; keep
-  them in Terraform.
+- **Skills.** Inline Terraform `file` blocks become `spec.files` entries.
+  For a skill backed by a local file, the report skips the resource.
+  Prepare its manifest with the complete directory as inline contents and
+  the existing Skill ID in `krm.hfl.dev/adopt-id`.
+- **No kind.** Bedrock agents, memories and memory stores have no kind.
+  The report lists them as skipped.
 
 ## Proof
 

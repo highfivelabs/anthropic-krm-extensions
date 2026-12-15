@@ -9,8 +9,8 @@ deployments, vaults and their credentials, memory stores, MCP tunnels).
 Anthropic publishes no Kubernetes operator.
 
 By the numbers: `anthropics/anthropic` 0.1.0 (in beta, first released
-2026-12-03) has 33 resources. This repository adds **26 kinds** standing in
-for **28 of 33 (85%)** of them. The other 5 are in "Not covered" below.
+2026-12-03) has 33 resources. This repository adds **28 kinds** standing in
+for **30 of 33 (91%)** of them. The other 3 are in "Not covered" below.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -52,10 +52,9 @@ field for field; a union field takes the API's object form
 (`{type: agent_toolset_20260401, ...}`), not the provider's one-block-per-arm
 form. Path parameters are spec fields too.
 
-Field descriptions come from the provider's schema, which is Apache-2.0
-(unlike the MPL-2.0 providers behind this organization's other vendor
-repositories), with its lines about Terraform's own workflow (plans,
-replacement, import) left out. `NOTICE` gives the attribution.
+The generator uses wire names, types, and flags from the provider.
+Descriptions of KRM behavior live in `hack/gen/vendor.yaml`.
+`NOTICE` gives the attribution.
 
 Where the API archives rather than deletes (agents, deployments, tunnels and
 their certificates, service accounts, workspaces, federation issuers and
@@ -64,14 +63,27 @@ does. An archived resource counts as gone, as the provider drops it from
 state: the object makes a new one.
 
 Deletion protection works as the provider's `deletion_protection`, which is
-on by default. Eleven kinds whose deletion cannot be undone (Agent,
+on by default. Thirteen kinds whose deletion cannot be undone (Agent,
 Environment, MemoryStore, Vault, Tunnel, ClaudeTagSlackChannel, RbacGroup,
-ServiceAccount, Workspace, FederationIssuer, FederationRule) delete or
-archive their resource only when the object carries
+ServiceAccount, Workspace, FederationIssuer, FederationRule, Skill, and
+BetaSkill) delete or archive their resource only when the object carries
 `krm.hfl.dev/deletion-policy: delete`. Without it, deleting the object
-sends nothing and leaves it Ready False, reason `DeletionProtected`, with
-the provider's own account of what would be lost. `abandon` releases the
+sends nothing and leaves it Ready False with reason `DeletionProtected`. `abandon` releases the
 resource without deleting it.
+
+## Skills
+
+`Skill` and `BetaSkill` use the current Skills API, as the pinned SDK
+does by default for both Terraform resources. Give either kind the full
+directory in `spec.files`. Set each entry's
+`name` to its path relative to the upload, such as
+`example/references/style.txt`. Use a single top-level directory with
+`SKILL.md` at its root. Use `content` for text and `contentBase64` for
+binary data. Editing the files publishes a version under the same Skill ID.
+Set `display_name` at creation. Anthropic's read API returns metadata, so
+the controller cannot detect edits to file contents made outside Kubernetes.
+See the [Skill example](examples/Skill/directory.yaml) and the
+[BetaSkill example](examples/BetaSkill/directory.yaml).
 
 ## Moving from Terraform
 
@@ -179,15 +191,13 @@ a role) report a changed spec as drift the same way.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-5 of the 33 Terraform gap types have no kind: 5 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+3 of the 33 Terraform gap types have no kind: 3 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
 | `anthropic_beta_bedrock_agent` | not built | Claude Managed Agents on Amazon Bedrock: the provider sends these calls through the SDK's Bedrock client, to Amazon Bedrock's endpoint and signed with AWS SigV4, which this manager's client (an Anthropic API key) does not do. |
 | `anthropic_beta_bedrock_memory` | not built | On Amazon Bedrock, as anthropic_beta_bedrock_agent. |
 | `anthropic_beta_bedrock_memory_store` | not built | On Amazon Bedrock, as anthropic_beta_bedrock_agent. |
-| `anthropic_beta_skill` | not built | As anthropic_skill. |
-| `anthropic_skill` | not built | A skill is made by uploading its directory as multipart files (POST /v1/skills, files[] with their paths), and changed by uploading a new version; the manager's multipart bodies take single file fields, not a directory. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

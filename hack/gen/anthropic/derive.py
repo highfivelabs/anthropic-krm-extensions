@@ -359,7 +359,7 @@ def derive(root):
         tf = kc["terraform"]
         res = data[tf[0]]
         dv = Deriver(res)
-        top = {f["tfsdk"]: f for f in res["models"][res["root"]]["fields"]}
+        top = {f["tfsdk"]: f for f in res["models"][kc.get("model", res["root"])]["fields"]}
         tfattrs = res["schema"]["attributes"]
         calls = res["calls"]
         one = lambda op, pick=None: next((c for c in calls.get(op) or [] if (pick is None or c["call"].endswith(pick))), None)
@@ -391,10 +391,14 @@ def derive(root):
         def path(p):
             return p.replace("{" + id_ph + "}", "{id}") if (shape == "crud" and id_ph) else p
 
+        skill_upload = kc.get("skillUpload", False)
+
         def call(c, extra=None):
             e = {"method": c["method"], "path": path(c["path"])}
             if c.get("beta"):
                 e["headers"] = {"anthropic-beta": c["beta"]}
+            if skill_upload:
+                e.setdefault("headers", {})["anthropic-version"] = "2026-10-21"
             e.update(extra or {})
             return e
 
@@ -423,6 +427,22 @@ def derive(root):
                 # Inside it: a field the update refuses (a vault
                 # credential's auth.mcp_server_url), by its dotted path.
                 create_only += nested_flagged(res["models"], f["type"], f["name"], {"create_only"})
+        if skill_upload:
+            fields["files"] = {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["name"],
+                    "properties": {
+                        "name": {"type": "string"},
+                        "content": {"type": "string"},
+                        "contentBase64": {"type": "string"},
+                        "contentType": {"type": "string"},
+                    },
+                },
+            }
+            required.append("files")
+            write_only.append("files")
         for k in kc.get("writeOnly") or []:
             if k not in write_only:
                 write_only.append(k)
@@ -432,6 +452,8 @@ def derive(root):
         doc = {"terraform": tf, "kind": kind, "group": kc["group"], "shape": shape}
         if params:
             doc["params"] = params
+        if skill_upload:
+            doc["multipart"] = {"directories": {"files": "files[]"}}
         doc["fields"] = fields
         if required:
             doc["required"] = required
@@ -454,12 +476,14 @@ def derive(root):
         else:
             doc["read"] = call(read)
         if update:
-            doc["update"] = call(update)
+            doc["update"] = call(update, {"readAfter": True} if skill_upload else None)
         if delete:
             doc["delete"] = call(delete)
             if delete["method"] == "POST" and kc.get("stays"):
                 doc["stays"] = kc["stays"]
-            if res.get("protection"):
+            if skill_upload:
+                doc["protect"] = "Deleting the Skill also deletes all its published versions."
+            elif res.get("protection"):
                 # On by default in the provider; lifted per object with
                 # krm.hfl.dev/deletion-policy: delete.
                 doc["protect"] = res["protection"]["loss"]
@@ -520,13 +544,20 @@ def offramp_entry(kind, kc, doc, res, id_ph, names):
     constant), the path attributes' spec fields, and the attribute that is
     the ID."""
     models = res["models"]
-    top = res["models"][res["root"]]["fields"]
+    top = res["models"][kc.get("model", res["root"])]["fields"]
     tree = TFTree(models)
     fields = {}
     for f in top:
         if f.get("where") != "json" or f["name"] not in doc["fields"]:
             continue
         fields[f["tfsdk"]] = tree.entry(f)
+    if kc.get("skillUpload"):
+        # The provider stores an inline file as {path, content}. A local
+        # source cannot be recovered from state alone.
+        fields["file"] = {"json": "files", "node": {"t": "list", "of": {"t": "obj", "fields": {
+            "path": {"json": "name", "node": {"t": "s"}},
+            "content": {"json": "content", "node": {"t": "s"}},
+        }}}}
     params = {}
     for f in top:
         if f.get("where") != "path" or (doc["shape"] == "crud" and f["name"] == id_ph):
@@ -539,7 +570,8 @@ def offramp_entry(kind, kc, doc, res, id_ph, names):
     if doc["shape"] == "crud":
         want = kc.get("idFrom", "id")
         ident = next((f["tfsdk"] for f in top if f.get("name") == want), None) or "id"
-    return {"kind": kind, "apiVersion": doc["group"] + ".anthropic.hfl.dev/v1alpha1", "shape": doc["shape"],
+    extra = {"directories": list(doc["multipart"]["directories"])} if kc.get("skillUpload") else {}
+    return {"kind": kind, **extra, "apiVersion": doc["group"] + ".anthropic.hfl.dev/v1alpha1", "shape": doc["shape"],
             "protected": bool(doc.get("protect")), "id": ident, "params": params, "fields": fields,
             "unreadable": doc.get("writeOnly") or []}
 
