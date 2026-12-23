@@ -1,0 +1,10 @@
+resource,tier,category,rationale
+/v1/dreams/{dream_id},3,runtime-object,"A job that makes a new version of a memory store and ends: declared, it would run again."
+/v1/environments/{environment_id}/work/{work_id},3,runtime-object,"A session's work, queued for a worker to take. Environment declares what it runs in."
+/v1/messages/batches/{message_batch_id},3,runtime-object,"A batch of requests to a model: paid for when made, and its results expire."
+/v1/organizations/plugins/{plugin_id}/versions/{version},3,part-of-another-kind,"Plugin uploads a version when its files change. The API cannot change or delete one alone."
+/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id},3,part-of-another-kind,"The same membership as WorkspaceServiceAccount, reached from the service account's side."
+/v1/sessions/{session_id},3,runtime-object,"One run of an agent. Deployment declares what starts sessions."
+/v1/sessions/{session_id}/events,3,action,"Sends input to a session; the read is the log of what happened in it."
+/v1/sessions/{session_id}/resources/{resource_id},3,runtime-object,"What one session can reach, gone with it. Deployment declares it for the sessions it starts."
+/v1/skills/{skill_id}/versions/{version},3,part-of-another-kind,"Skill uploads a version when its files change."

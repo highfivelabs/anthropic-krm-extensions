@@ -1,0 +1,214 @@
+[
+ {
+  "item": "/v1/agents/{agent_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/deployments/{deployment_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/dreams/{dream_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/environments/{environment_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/environments/{environment_id}/work/{work_id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/files/{file_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/memory_stores/{memory_store_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/memory_stores/{memory_store_id}/memories/{memory_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/messages/batches/{message_batch_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/api_keys/{api_key_id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/claude_code/managed_settings/configuration",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/claude_code/managed_settings/rbac_group_default",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}",
+  "shape": "upsert"
+ },
+ {
+  "item": "/v1/organizations/claude_tag/bundles/{bundle_id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/claude_tag/slack_channels/{id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/claude_tag/slack_workspaces/{id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/compliance_settings",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/external_keys/{external_key_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/external_storage/{external_storage_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/federation_issuers/{federation_issuer_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/federation_rules/{federation_rule_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/federation_rules/{federation_rule_id}/workspaces/{workspace_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/invites/{invite_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/plugin_marketplaces/{marketplace_id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/plugins/{plugin_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}",
+  "shape": "upsert"
+ },
+ {
+  "item": "/v1/organizations/plugins/{plugin_id}/versions/{version}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/providers/google/projects/{project_number}/data_controls",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/rbac_groups/{rbac_group_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/service_accounts/{service_account_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/spend_limits/{spend_limit_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/telemetry_destinations/{destination_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}",
+  "shape": "upsert"
+ },
+ {
+  "item": "/v1/organizations/users/{user_id}",
+  "shape": "upsert"
+ },
+ {
+  "item": "/v1/organizations/webhooks/{webhook_endpoint_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/workspaces/{workspace_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/workspaces/{workspace_id}/members/{user_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/sessions/{session_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/sessions/{session_id}/events",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/sessions/{session_id}/resources/{resource_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/skills/{skill_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/skills/{skill_id}/versions/{version}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/tunnels/{tunnel_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/tunnels/{tunnel_id}/certificates/{certificate_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/user_profiles/{user_profile_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/user_profiles/{user_profile_id}/providers/google/data_controls",
+  "shape": "settings"
+ },
+ {
+  "item": "/v1/vaults/{vault_id}",
+  "shape": "crud"
+ },
+ {
+  "item": "/v1/vaults/{vault_id}/credentials/{credential_id}",
+  "shape": "crud"
+ }
+]

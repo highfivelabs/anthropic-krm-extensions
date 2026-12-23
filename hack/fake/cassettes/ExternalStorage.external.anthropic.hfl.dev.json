@@ -1,0 +1,91 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v1/organizations/external_storage",
+      "body": "{\"display_name\":\"example\",\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"example\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"example\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"example\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/external_storage/270000011",
+      "body": "{\"display_name\":\"changed-display_name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/external_storage/270000011",
+      "body": "{\"display_name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"hfl-live-drift\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/external_storage/270000011",
+      "body": "{\"display_name\":\"changed-display_name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"display_name\":\"changed-display_name\",\"id\":270000011,\"provider_config\":{\"account_id\":\"123456789012\",\"bucket_name\":\"example-bucket\",\"region\":\"us-east-1\",\"type\":\"aws\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/external_storage/270000011",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

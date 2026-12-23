@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings/example-target",
+      "body": "{\"installation_preference\":\"auto_install\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"installation_preference\":\"auto_install\",\"target_id\":\"example-target\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"installation_preference\":\"auto_install\",\"target_id\":\"example-target\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"installation_preference\":\"auto_install\",\"target_id\":\"example-target\"}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings/example-target",
+      "body": "{\"installation_preference\":\"changed-installation_preference\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"installation_preference\":\"changed-installation_preference\",\"target_id\":\"example-target\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"installation_preference\":\"changed-installation_preference\",\"target_id\":\"example-target\"}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings/example-target",
+      "body": "{\"installation_preference\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"installation_preference\":\"hfl-live-drift\",\"target_id\":\"example-target\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"installation_preference\":\"hfl-live-drift\",\"target_id\":\"example-target\"}]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings/example-target",
+      "body": "{\"installation_preference\":\"changed-installation_preference\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"installation_preference\":\"changed-installation_preference\",\"target_id\":\"example-target\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"installation_preference\":\"changed-installation_preference\",\"target_id\":\"example-target\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings/example-target",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugins/example-pluginId/installation_settings?limit=100",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    }
+  ]
+}

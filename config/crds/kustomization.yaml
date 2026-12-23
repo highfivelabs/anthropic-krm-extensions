@@ -3,6 +3,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - agent.anthropic.hfl.dev_agents.yaml
+- api.anthropic.hfl.dev_apikeys.yaml
+- claude.anthropic.hfl.dev_claudecodedefaultsettingses.yaml
+- claude.anthropic.hfl.dev_claudecodemanagedsettingses.yaml
+- claude.anthropic.hfl.dev_claudecoderbacgroupsettingses.yaml
+- claude.anthropic.hfl.dev_claudetagbundles.yaml
 - claude.anthropic.hfl.dev_claudetagbundletargets.yaml
 - claude.anthropic.hfl.dev_claudetagslackchannels.yaml
 - claude.anthropic.hfl.dev_claudetagslackworkspaces.yaml
@@ -11,12 +16,20 @@ resources:
 - deployment.anthropic.hfl.dev_deployments.yaml
 - environment.anthropic.hfl.dev_environments.yaml
 - external.anthropic.hfl.dev_externalkeys.yaml
+- external.anthropic.hfl.dev_externalstorages.yaml
 - federation.anthropic.hfl.dev_federationissuers.yaml
 - federation.anthropic.hfl.dev_federationrules.yaml
 - federation.anthropic.hfl.dev_federationruleworkspaces.yaml
+- file.anthropic.hfl.dev_files.yaml
+- google.anthropic.hfl.dev_googleprojectdatacontrolses.yaml
 - memory.anthropic.hfl.dev_memories.yaml
 - memory.anthropic.hfl.dev_memorystores.yaml
+- organization.anthropic.hfl.dev_organizationinvites.yaml
+- organization.anthropic.hfl.dev_organizationusers.yaml
 - organization.anthropic.hfl.dev_organizationwebhooks.yaml
+- plugin.anthropic.hfl.dev_plugininstallationsettings.yaml
+- plugin.anthropic.hfl.dev_pluginmarketplaces.yaml
+- plugin.anthropic.hfl.dev_plugins.yaml
 - rbac.anthropic.hfl.dev_rbacgroupmembers.yaml
 - rbac.anthropic.hfl.dev_rbacgroups.yaml
 - service.anthropic.hfl.dev_serviceaccounts.yaml
@@ -24,10 +37,14 @@ resources:
 - skill.anthropic.hfl.dev_skills.yaml
 - spend.anthropic.hfl.dev_spendlimits.yaml
 - telemetry.anthropic.hfl.dev_telemetrydestinations.yaml
+- telemetry.anthropic.hfl.dev_telemetrydestinationworkspaces.yaml
 - tunnel.anthropic.hfl.dev_tunnelcertificates.yaml
 - tunnel.anthropic.hfl.dev_tunnels.yaml
+- user.anthropic.hfl.dev_userprofilegoogledatacontrolses.yaml
+- user.anthropic.hfl.dev_userprofiles.yaml
 - vault.anthropic.hfl.dev_vaultcredentials.yaml
 - vault.anthropic.hfl.dev_vaults.yaml
 - workspace.anthropic.hfl.dev_workspacemembers.yaml
+- workspace.anthropic.hfl.dev_workspaceratelimits.yaml
 - workspace.anthropic.hfl.dev_workspaces.yaml
 - workspace.anthropic.hfl.dev_workspaceserviceaccounts.yaml

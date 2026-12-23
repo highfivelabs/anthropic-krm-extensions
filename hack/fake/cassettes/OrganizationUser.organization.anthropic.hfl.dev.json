@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/users/example-userId",
+      "body": "{\"role\":\"billing\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"billing\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"billing\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"billing\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/users/example-userId",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/users/example-userId",
+      "body": "{\"role\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/users/example-userId",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/example-userId",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

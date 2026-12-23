@@ -43,6 +43,26 @@ kinds:
     model:
       id: claude-opus-5-5
   readiness: fake
+- kind: ApiKey
+  group: api.anthropic.hfl.dev
+  version: v1alpha1
+  plural: apikeys
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/api_keys/{api_key_id}
+  update:
+    method: POST
+    path: /v1/organizations/api_keys/{api_key_id}
+  params:
+  - name: api_key_id
+    field: apiKeyId
+  terraform: []
+  sample:
+    apiKeyId: apikey_example
+    name: ci
+    status: active
+  readiness: fake
 - kind: BetaSkill
   group: skill.anthropic.hfl.dev
   version: v1alpha1
@@ -100,6 +120,81 @@ kinds:
     - name: example/references/style.txt
       content: Use plain language.
   readiness: fake
+- kind: ClaudeCodeDefaultSettings
+  group: claude.anthropic.hfl.dev
+  version: v1alpha1
+  plural: claudecodedefaultsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/claude_code/managed_settings/rbac_group_default
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  update:
+    method: POST
+    path: /v1/organizations/claude_code/managed_settings/rbac_group_default
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  terraform: []
+  sample:
+    settings:
+      permissions:
+        deny:
+        - Read(./.env)
+  readiness: fake
+- kind: ClaudeCodeManagedSettings
+  group: claude.anthropic.hfl.dev
+  version: v1alpha1
+  plural: claudecodemanagedsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/claude_code/managed_settings/configuration
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  update:
+    method: POST
+    path: /v1/organizations/claude_code/managed_settings/configuration
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  terraform: []
+  sample:
+    mode:
+      type: rbac_groups
+    rbac_group_order:
+    - rbac_group_example
+  readiness: fake
+- kind: ClaudeCodeRbacGroupSettings
+  group: claude.anthropic.hfl.dev
+  version: v1alpha1
+  plural: claudecoderbacgroupsettingses
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  update:
+    method: POST
+    path: /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  delete:
+    method: DELETE
+    path: /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}
+    headers:
+      anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  params:
+  - name: rbac_group_id
+    field: rbacGroupId
+  terraform: []
+  sample:
+    settings:
+      permissions:
+        deny:
+        - Read(./.env)
+    rbacGroupId: rbac_group_example
+  readiness: fake
 - kind: ClaudeTagBundleTarget
   group: claude.anthropic.hfl.dev
   version: v1alpha1
@@ -131,6 +226,29 @@ kinds:
   sample:
     bundleId: example-bundleId
     type: example-type
+  readiness: fake
+- kind: ClaudeTagBundle
+  group: claude.anthropic.hfl.dev
+  version: v1alpha1
+  plural: claudetagbundles
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/claude_tag/bundles/{bundle_id}
+    headers:
+      anthropic-beta: experimental-claude-tag-2026-10-21
+  update:
+    method: POST
+    path: /v1/organizations/claude_tag/bundles/{bundle_id}
+    headers:
+      anthropic-beta: experimental-claude-tag-2026-10-21
+  params:
+  - name: bundle_id
+    field: bundleId
+  terraform: []
+  sample:
+    bundleId: capp_example
+    instructions: Answer in one paragraph.
   readiness: fake
 - kind: ClaudeTagSlackChannel
   group: claude.anthropic.hfl.dev
@@ -320,6 +438,46 @@ kinds:
     provider_config:
       type: aws
   readiness: fake
+- kind: ExternalStorage
+  group: external.anthropic.hfl.dev
+  version: v1alpha1
+  plural: externalstorages
+  shape: crud
+  create:
+    method: POST
+    path: /v1/organizations/external_storage
+    headers:
+      anthropic-beta: efs-2026-10-01
+  read:
+    method: GET
+    path: /v1/organizations/external_storage/{id}
+    headers:
+      anthropic-beta: efs-2026-10-01
+  update:
+    method: POST
+    path: /v1/organizations/external_storage/{id}
+    headers:
+      anthropic-beta: efs-2026-10-01
+  delete:
+    method: DELETE
+    path: /v1/organizations/external_storage/{id}
+    headers:
+      anthropic-beta: efs-2026-10-01
+  id:
+    param: id
+    from: id
+  createOnly:
+  - provider_config
+  - user_profile_id
+  terraform: []
+  sample:
+    display_name: example
+    provider_config:
+      type: aws
+      account_id: '123456789012'
+      bucket_name: example-bucket
+      region: us-east-1
+  readiness: fake
 - kind: FederationIssuer
   group: federation.anthropic.hfl.dev
   version: v1alpha1
@@ -416,6 +574,67 @@ kinds:
     target:
       type: service_account
   readiness: fake
+- kind: File
+  group: file.anthropic.hfl.dev
+  version: v1alpha1
+  plural: files
+  shape: crud
+  create:
+    method: POST
+    path: /v1/files
+  read:
+    method: GET
+    path: /v1/files/{id}
+  delete:
+    method: DELETE
+    path: /v1/files/{id}
+  id:
+    param: id
+    from: id
+  multipart:
+    files:
+    - file
+  writeOnly:
+  - expires_in_seconds
+  - file
+  terraform: []
+  sample:
+    file:
+      name: notes.txt
+      content: example
+  readiness: fake
+- kind: GoogleProjectDataControls
+  group: google.anthropic.hfl.dev
+  version: v1alpha1
+  plural: googleprojectdatacontrolses
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/providers/google/projects/{project_number}/data_controls
+    headers:
+      anthropic-beta: google-managed-data-controls-2026-09-01
+  update:
+    method: POST
+    path: /v1/organizations/providers/google/projects/{project_number}/data_controls
+    headers:
+      anthropic-beta: google-managed-data-controls-2026-09-01
+  params:
+  - name: project_number
+    field: projectNumber
+  terraform: []
+  sample:
+    cmek:
+      type: enabled
+      external_key_ids:
+        us: ekey_example
+    storage:
+      type: enabled
+      buckets:
+        us:
+          project_number: '123456789012'
+          bucket_name: example-bucket
+    projectNumber: '123456789012'
+  readiness: fake
 - kind: MemoryStore
   group: memory.anthropic.hfl.dev
   version: v1alpha1
@@ -492,6 +711,53 @@ kinds:
     content: example-content
     path: example-path
   readiness: live
+- kind: OrganizationInvite
+  group: organization.anthropic.hfl.dev
+  version: v1alpha1
+  plural: organizationinvites
+  shape: crud
+  create:
+    method: POST
+    path: /v1/organizations/invites
+  read:
+    method: GET
+    path: /v1/organizations/invites/{id}
+  delete:
+    method: DELETE
+    path: /v1/organizations/invites/{id}
+  id:
+    param: id
+    from: id
+  compare:
+    rbac_group_ids: unordered
+  terraform: []
+  sample:
+    email: person@example.com
+    role: developer
+  readiness: fake
+- kind: OrganizationUser
+  group: organization.anthropic.hfl.dev
+  version: v1alpha1
+  plural: organizationusers
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/organizations/users/{user_id}
+  update:
+    method: POST
+    path: /v1/organizations/users/{user_id}
+  delete:
+    method: DELETE
+    path: /v1/organizations/users/{user_id}
+  params:
+  - name: user_id
+    field: userId
+  protect: Deleting the object removes the person from the organization.
+  terraform: []
+  sample:
+    userId: example-userId
+    role: billing
+  readiness: fake
 - kind: OrganizationWebhook
   group: organization.anthropic.hfl.dev
   version: v1alpha1
@@ -525,6 +791,122 @@ kinds:
   sample:
     url: example-url
     enabled_events: []
+  readiness: fake
+- kind: PluginInstallationSetting
+  group: plugin.anthropic.hfl.dev
+  version: v1alpha1
+  plural: plugininstallationsettings
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/organizations/plugins/{plugin_id}/installation_settings
+    query:
+      limit: '100'
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+    find:
+      list: data
+      field: target_id
+      param: target
+  update:
+    method: POST
+    path: /v1/organizations/plugins/{plugin_id}/installation_settings/{target}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  delete:
+    method: DELETE
+    path: /v1/organizations/plugins/{plugin_id}/installation_settings/{target}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  params:
+  - name: plugin_id
+    field: pluginId
+  - name: target
+    field: target
+  terraform: []
+  sample:
+    pluginId: example-pluginId
+    target: example-target
+    installation_preference: auto_install
+  readiness: fake
+- kind: PluginMarketplace
+  group: plugin.anthropic.hfl.dev
+  version: v1alpha1
+  plural: pluginmarketplaces
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/plugin_marketplaces/{marketplace_id}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  update:
+    method: POST
+    path: /v1/organizations/plugin_marketplaces/{marketplace_id}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  params:
+  - name: marketplace_id
+    field: marketplaceId
+  terraform: []
+  sample:
+    marketplaceId: example-marketplaceId
+    default_installation_preference: auto_install
+  readiness: fake
+- kind: Plugin
+  group: plugin.anthropic.hfl.dev
+  version: v1alpha1
+  plural: plugins
+  shape: crud
+  create:
+    method: POST
+    path: /v1/organizations/plugins
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  read:
+    method: GET
+    path: /v1/organizations/plugins/{id}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  update:
+    method: POST
+    path: /v1/organizations/plugins/{id}/versions
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+    readAfter: true
+  delete:
+    method: DELETE
+    path: /v1/organizations/plugins/{id}
+    headers:
+      anthropic-beta: ce-plugins-2026-09-01
+  id:
+    param: id
+    from: id
+  protect: Deleting the Plugin also deletes all its versions and installation settings.
+  multipart:
+    directories:
+      files: files[]
+  writeOnly:
+  - files
+  - release_notes
+  createOnly:
+  - marketplace_id
+  terraform: []
+  sample:
+    files:
+    - name: .claude-plugin/plugin.json
+      content: "{\"name\": \"example\", \"version\": \"1.0.0\", \"description\": \"Reviews short notes.\"}"
+    - name: skills/review/SKILL.md
+      content: '---
+
+        name: review
+
+        description: Reviews a short note.
+
+        ---
+
+        Say what the note leaves out.
+
+        '
   readiness: fake
 - kind: RbacGroupMember
   group: rbac.anthropic.hfl.dev
@@ -695,6 +1077,42 @@ kinds:
     scope:
       type: organization
   readiness: fake
+- kind: TelemetryDestinationWorkspace
+  group: telemetry.anthropic.hfl.dev
+  version: v1alpha1
+  plural: telemetrydestinationworkspaces
+  shape: upsert
+  read:
+    method: GET
+    path: /v1/organizations/telemetry_destinations/{destination_id}/workspaces
+    query:
+      limit: '1000'
+    headers:
+      anthropic-beta: telemetry-destinations-2026-08-11
+    find:
+      list: data
+      field: workspace_id
+      param: workspace_id
+  update:
+    method: POST
+    path: /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}
+    headers:
+      anthropic-beta: telemetry-destinations-2026-08-11
+  delete:
+    method: DELETE
+    path: /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}
+    headers:
+      anthropic-beta: telemetry-destinations-2026-08-11
+  params:
+  - name: destination_id
+    field: destinationId
+  - name: workspace_id
+    field: workspaceId
+  terraform: []
+  sample:
+    destinationId: example-destinationId
+    workspaceId: example-workspaceId
+  readiness: fake
 - kind: TelemetryDestination
   group: telemetry.anthropic.hfl.dev
   version: v1alpha1
@@ -798,6 +1216,65 @@ kinds:
   terraform:
   - anthropic_beta_tunnel
   sample: {}
+  readiness: fake
+- kind: UserProfileGoogleDataControls
+  group: user.anthropic.hfl.dev
+  version: v1alpha1
+  plural: userprofilegoogledatacontrolses
+  shape: settings
+  read:
+    method: GET
+    path: /v1/user_profiles/{user_profile_id}/providers/google/data_controls
+    headers:
+      anthropic-beta: user-profiles-2026-09-04,google-managed-data-controls-2026-09-01
+  update:
+    method: POST
+    path: /v1/user_profiles/{user_profile_id}/providers/google/data_controls
+    headers:
+      anthropic-beta: user-profiles-2026-09-04,google-managed-data-controls-2026-09-01
+  params:
+  - name: user_profile_id
+    field: userProfileId
+  terraform: []
+  sample:
+    cmek:
+      type: enabled
+      external_key_ids:
+        us: ekey_example
+    storage:
+      type: enabled
+      buckets:
+        us:
+          project_number: '123456789012'
+          bucket_name: example-bucket
+    userProfileId: uprof_example
+  readiness: fake
+- kind: UserProfile
+  group: user.anthropic.hfl.dev
+  version: v1alpha1
+  plural: userprofiles
+  shape: crud
+  create:
+    method: POST
+    path: /v1/user_profiles
+  read:
+    method: GET
+    path: /v1/user_profiles/{id}
+  update:
+    method: POST
+    path: /v1/user_profiles/{id}
+  delete:
+    method: DELETE
+    path: /v1/user_profiles/{id}
+  id:
+    param: id
+    from: id
+  protect: The API cannot restore a deleted user profile. Stop sending its ID on requests first.
+  terraform: []
+  sample:
+    name: Example customer
+    external_user_details:
+      reference_id: customer-1
   readiness: fake
 - kind: VaultCredential
   group: vault.anthropic.hfl.dev
@@ -918,6 +1395,36 @@ kinds:
     workspaceId: example-workspaceId
     user_id: example-user-id
     workspace_role: example-workspace-role
+  readiness: fake
+- kind: WorkspaceRateLimit
+  group: workspace.anthropic.hfl.dev
+  version: v1alpha1
+  plural: workspaceratelimits
+  shape: settings
+  read:
+    method: GET
+    path: /v1/organizations/workspaces/{workspace_id}/rate_limits
+    query:
+      include_inherited: "true"
+    find:
+      list: data
+      field: rate_limit_id
+      param: rate_limit_id
+  update:
+    method: POST
+    path: /v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}
+  params:
+  - name: workspace_id
+    field: workspaceId
+  - name: rate_limit_id
+    field: rateLimitId
+  terraform: []
+  sample:
+    workspaceId: wrkspc_example
+    rateLimitId: rl_example
+    limits:
+    - type: requests_per_minute
+      value: 100
   readiness: fake
 - kind: WorkspaceServiceAccount
   group: workspace.anthropic.hfl.dev

@@ -1,0 +1,43 @@
+--- a/krmgen.py
++++ b/krmgen.py
+@@ -2773,8 +2773,16 @@
+     exclusions): the denominator of the vendor's API coverage. A resource is ours when a kind
+     of ours calls its path or stands in for the Terraform type matched to it; official when the
+     Terraform type matched to it is one the vendor's own operators cover (the gaps file's
+-    optional `covered` list), matched by the same rule as the gaps."""
++    optional `covered` list), matched by the same rule as the gaps.
++    coverageFrom.resources (vendor.yaml): a JSON list of {item, shape} takes the spec's place,
++    for a vendor that publishes none; coverageFrom.counted says in the README what it holds."""
+     import copy
++    if cfg.get("coverageFrom"):
++        found = json.load(open(os.path.join(base, cfg["coverageFrom"]["resources"])))
++        for r in found:
++            at = [k for k in kinds if norm(r["item"]) in {norm(k[c]["path"]) for c in ("create", "read", "update", "delete")
++                                                          if (k.get(c) or {}).get("path")}]
++            r["tf"] = sorted({t for k in at for t in k.get("terraform") or ()})
+     covered = json.load(open(os.path.join(base, cfg["terraform"]["gaps"])))[cfg["terraform"]["provider"]].get("covered") or []
+     official = {}
+     if covered:
+@@ -2830,6 +2838,7 @@
+              f"**{o + b} of {t}** API resources have a kind ({100 * (o + b) // max(t, 1)}%): "
+              f"{o} by {cfg['title']}'s own operators, {b} more by this repository's kinds.", "",
+              "## What is counted", "",
++             cfg["coverageFrom"]["counted"] if cfg.get("coverageFrom") else
+              "An **API resource** is what the generator finds in the vendor's OpenAPI spec "
+              "(`hack/gen/vendor.yaml` `specs`): a path you can create and read (`crud`), a path written in "
+              "place and read back (`upsert`), or a settings path you read and write (`settings`). "
+--- a/graphqlgen.py
++++ b/graphqlgen.py
+@@ -409,9 +409,10 @@
+         src = ctx["load"](path)
+         tf = src.get("terraform") or []
+         missing = [t for t in tf if t not in gaps]
+-        if not tf or missing:
++        # A kind with no Terraform type names its kind and group itself.
++        if missing or not tf and not (src.get("kind") and src.get("group")):
+             sys.exit(f"{fn}: terraform must list gap types ({', '.join(missing) or 'none listed'} not in the gap list)")
+-        words = max(tf, key=len)[len(prefix) + 1:].split("_")
++        words = max(tf, key=len)[len(prefix) + 1:].split("_") if tf else []
+         kind = src.get("kind") or ctx["camel"](words)
+         # group: the API group's first label, where the Terraform type's
+         # first word is not the area (Anthropic's anthropic_beta_agent: the

@@ -17,25 +17,35 @@ metadata:
 rules:
 - apiGroups:
   - agent.anthropic.hfl.dev
+  - api.anthropic.hfl.dev
   - claude.anthropic.hfl.dev
   - compliance.anthropic.hfl.dev
   - deployment.anthropic.hfl.dev
   - environment.anthropic.hfl.dev
   - external.anthropic.hfl.dev
   - federation.anthropic.hfl.dev
+  - file.anthropic.hfl.dev
+  - google.anthropic.hfl.dev
   - memory.anthropic.hfl.dev
   - organization.anthropic.hfl.dev
+  - plugin.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
   - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
+  - user.anthropic.hfl.dev
   - vault.anthropic.hfl.dev
   - workspace.anthropic.hfl.dev
   resources:
   - agents
+  - apikeys
   - betaskills
+  - claudecodedefaultsettingses
+  - claudecodemanagedsettingses
+  - claudecoderbacgroupsettingses
+  - claudetagbundles
   - claudetagbundletargets
   - claudetagslackchannels
   - claudetagslackworkspaces
@@ -43,23 +53,35 @@ rules:
   - deployments
   - environments
   - externalkeys
+  - externalstorages
   - federationissuers
   - federationrules
   - federationruleworkspaces
+  - files
+  - googleprojectdatacontrolses
   - memories
   - memorystores
+  - organizationinvites
+  - organizationusers
   - organizationwebhooks
+  - plugininstallationsettings
+  - pluginmarketplaces
+  - plugins
   - rbacgroupmembers
   - rbacgroups
   - serviceaccounts
   - skills
   - spendlimits
   - telemetrydestinations
+  - telemetrydestinationworkspaces
   - tunnelcertificates
   - tunnels
+  - userprofilegoogledatacontrolses
+  - userprofiles
   - vaultcredentials
   - vaults
   - workspacemembers
+  - workspaceratelimits
   - workspaces
   - workspaceserviceaccounts
   verbs:
@@ -70,25 +92,35 @@ rules:
   - patch
 - apiGroups:
   - agent.anthropic.hfl.dev
+  - api.anthropic.hfl.dev
   - claude.anthropic.hfl.dev
   - compliance.anthropic.hfl.dev
   - deployment.anthropic.hfl.dev
   - environment.anthropic.hfl.dev
   - external.anthropic.hfl.dev
   - federation.anthropic.hfl.dev
+  - file.anthropic.hfl.dev
+  - google.anthropic.hfl.dev
   - memory.anthropic.hfl.dev
   - organization.anthropic.hfl.dev
+  - plugin.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
   - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
+  - user.anthropic.hfl.dev
   - vault.anthropic.hfl.dev
   - workspace.anthropic.hfl.dev
   resources:
   - agents/status
+  - apikeys/status
   - betaskills/status
+  - claudecodedefaultsettingses/status
+  - claudecodemanagedsettingses/status
+  - claudecoderbacgroupsettingses/status
+  - claudetagbundles/status
   - claudetagbundletargets/status
   - claudetagslackchannels/status
   - claudetagslackworkspaces/status
@@ -96,23 +128,35 @@ rules:
   - deployments/status
   - environments/status
   - externalkeys/status
+  - externalstorages/status
   - federationissuers/status
   - federationrules/status
   - federationruleworkspaces/status
+  - files/status
+  - googleprojectdatacontrolses/status
   - memories/status
   - memorystores/status
+  - organizationinvites/status
+  - organizationusers/status
   - organizationwebhooks/status
+  - plugininstallationsettings/status
+  - pluginmarketplaces/status
+  - plugins/status
   - rbacgroupmembers/status
   - rbacgroups/status
   - serviceaccounts/status
   - skills/status
   - spendlimits/status
   - telemetrydestinations/status
+  - telemetrydestinationworkspaces/status
   - tunnelcertificates/status
   - tunnels/status
+  - userprofilegoogledatacontrolses/status
+  - userprofiles/status
   - vaultcredentials/status
   - vaults/status
   - workspacemembers/status
+  - workspaceratelimits/status
   - workspaces/status
   - workspaceserviceaccounts/status
   verbs:
@@ -121,25 +165,35 @@ rules:
   - patch
 - apiGroups:
   - agent.anthropic.hfl.dev
+  - api.anthropic.hfl.dev
   - claude.anthropic.hfl.dev
   - compliance.anthropic.hfl.dev
   - deployment.anthropic.hfl.dev
   - environment.anthropic.hfl.dev
   - external.anthropic.hfl.dev
   - federation.anthropic.hfl.dev
+  - file.anthropic.hfl.dev
+  - google.anthropic.hfl.dev
   - memory.anthropic.hfl.dev
   - organization.anthropic.hfl.dev
+  - plugin.anthropic.hfl.dev
   - rbac.anthropic.hfl.dev
   - service.anthropic.hfl.dev
   - skill.anthropic.hfl.dev
   - spend.anthropic.hfl.dev
   - telemetry.anthropic.hfl.dev
   - tunnel.anthropic.hfl.dev
+  - user.anthropic.hfl.dev
   - vault.anthropic.hfl.dev
   - workspace.anthropic.hfl.dev
   resources:
   - agents/finalizers
+  - apikeys/finalizers
   - betaskills/finalizers
+  - claudecodedefaultsettingses/finalizers
+  - claudecodemanagedsettingses/finalizers
+  - claudecoderbacgroupsettingses/finalizers
+  - claudetagbundles/finalizers
   - claudetagbundletargets/finalizers
   - claudetagslackchannels/finalizers
   - claudetagslackworkspaces/finalizers
@@ -147,23 +201,35 @@ rules:
   - deployments/finalizers
   - environments/finalizers
   - externalkeys/finalizers
+  - externalstorages/finalizers
   - federationissuers/finalizers
   - federationrules/finalizers
   - federationruleworkspaces/finalizers
+  - files/finalizers
+  - googleprojectdatacontrolses/finalizers
   - memories/finalizers
   - memorystores/finalizers
+  - organizationinvites/finalizers
+  - organizationusers/finalizers
   - organizationwebhooks/finalizers
+  - plugininstallationsettings/finalizers
+  - pluginmarketplaces/finalizers
+  - plugins/finalizers
   - rbacgroupmembers/finalizers
   - rbacgroups/finalizers
   - serviceaccounts/finalizers
   - skills/finalizers
   - spendlimits/finalizers
   - telemetrydestinations/finalizers
+  - telemetrydestinationworkspaces/finalizers
   - tunnelcertificates/finalizers
   - tunnels/finalizers
+  - userprofilegoogledatacontrolses/finalizers
+  - userprofiles/finalizers
   - vaultcredentials/finalizers
   - vaults/finalizers
   - workspacemembers/finalizers
+  - workspaceratelimits/finalizers
   - workspaces/finalizers
   - workspaceserviceaccounts/finalizers
   verbs:

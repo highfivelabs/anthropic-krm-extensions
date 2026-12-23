@@ -1,0 +1,1940 @@
+{
+ "_source": {
+  "licence": "Apache-2.0 (anthropic-sdk-go v2)",
+  "sdk": {
+   "module": "github.com/anthropics/anthropic-sdk-go/v2",
+   "version": "v2.17.0"
+  }
+ },
+ "calls": [
+  {
+   "method": "GET",
+   "path": "/v1/agents"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/{agent_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents/{agent_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents/{agent_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/{agent_id}/versions"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/compliance/review/cases"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/compliance/review/cases/{case_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/compliance/review/cases/{case_id}/respond"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/compliance/review/items/{item_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/compliance/review/notices"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/deployment_runs"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/deployment_runs/{deployment_run_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/deployments"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/deployments/{deployment_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments/{deployment_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments/{deployment_id}/archive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments/{deployment_id}/pause"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments/{deployment_id}/run"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/deployments/{deployment_id}/unpause"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dreams"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/dreams"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dreams/{dream_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/dreams/{dream_id}/archive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/dreams/{dream_id}/cancel"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/environments/{environment_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments/{environment_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments/{environment_id}/work"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments/{environment_id}/work/poll"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments/{environment_id}/work/stats"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/environments/{environment_id}/work/{work_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}/work/{work_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}/work/{work_id}/ack"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}/work/{work_id}/heartbeat"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/environments/{environment_id}/work/{work_id}/stop"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/files"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/files/{file_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files/{file_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files/{file_id}/content"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/memory_stores/{memory_store_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores/{memory_store_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores/{memory_store_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores/{memory_store_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores/{memory_store_id}/memories"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores/{memory_store_id}/memories"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/memory_stores/{memory_store_id}/memories/{memory_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores/{memory_store_id}/memories/{memory_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores/{memory_store_id}/memories/{memory_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores/{memory_store_id}/memory_versions"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/messages/batches"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages/batches"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/messages/batches/{message_batch_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/messages/batches/{message_batch_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages/batches/{message_batch_id}/cancel"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/messages/batches/{message_batch_id}/results"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages/count_tokens"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/models"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/models/{model_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/apps/chat/projects"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/artifacts"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/connectors"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/cost"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/cost_report"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/plugins"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/skills"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/summaries"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/usage"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/usage_report"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/user_cost_report"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/user_usage_report"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/analytics/users"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/api_keys"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/api_keys/{api_key_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/api_keys/{api_key_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/configuration"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/configuration"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_group_default"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_group_default"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/bundles"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}/targets"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}/targets"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/slack_channels"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/slack_channels"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/claude_tag/slack_channels/{id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/slack_channels/{id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/slack_channels/{id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/slack_workspaces"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/slack_workspaces/{id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/slack_workspaces/{id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/compliance_settings"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/compliance_settings"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/external_keys"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_keys"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/external_keys/{external_key_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/external_keys/{external_key_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_keys/{external_key_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_keys/{external_key_id}/validate"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/external_storage"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_storage"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/external_storage/{external_storage_id}/activate"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/federation_issuers"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_issuers"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/federation_issuers/{federation_issuer_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_issuers/{federation_issuer_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_issuers/{federation_issuer_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/federation_rules"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_rules"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}/workspaces"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}/workspaces"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/federation_rules/{federation_rule_id}/workspaces/{workspace_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/invites"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/invites"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/invites/{invite_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/invites/{invite_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/me"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugin_marketplaces"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugin_marketplaces/validate_archive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugin_marketplaces/validate_repository"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugin_marketplaces/{marketplace_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugin_marketplaces/{marketplace_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugins"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/plugins/{plugin_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugins/{plugin_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/shares"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/versions"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/plugins/{plugin_id}/versions"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/versions/{version}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/versions/{version}/content"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/providers/google/projects/{project_number}/data_controls"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/providers/google/projects/{project_number}/data_controls"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rate_limits"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_groups"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/rbac_groups"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}/members"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}/members"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_roles"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_roles/{rbac_role_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/rbac_roles/{rbac_role_id}/permissions"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/service_accounts"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/service_accounts"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/service_accounts/{service_account_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/service_accounts/{service_account_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/service_accounts/{service_account_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/service_accounts/{service_account_id}/workspaces"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/service_accounts/{service_account_id}/workspaces"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/spend_limit_increase_requests"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/deny"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/spend_limits"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/spend_limits"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/spend_limits/effective"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/spend_limits/{spend_limit_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/spend_limits/{spend_limit_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/telemetry_destinations"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/telemetry_destinations"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/test"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/users"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/users/{user_id}/sign_out"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/webhooks"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/webhooks"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/webhooks/{webhook_endpoint_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/webhooks/{webhook_endpoint_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/webhooks/{webhook_endpoint_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/webhooks/{webhook_endpoint_id}/regenerate_signing_secret"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/members"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/members"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/workspaces/{workspace_id}/members/{user_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/members/{user_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/members/{user_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/rate_limits"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/service_accounts"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/service_accounts"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/sessions/{session_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/events"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}/events"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/events/stream"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/resources"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}/resources"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/sessions/{session_id}/resources/{resource_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/resources/{resource_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}/resources/{resource_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/threads"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/threads/{thread_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/sessions/{session_id}/threads/{thread_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/threads/{thread_id}/events"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/sessions/{session_id}/threads/{thread_id}/stream"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/skills"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/skills/{skill_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}/versions"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/skills/{skill_id}/versions"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/skills/{skill_id}/versions/{version}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}/versions/{version}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}/versions/{version}/content"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tunnels"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tunnels/{tunnel_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels/{tunnel_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tunnels/{tunnel_id}/certificates"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels/{tunnel_id}/certificates"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tunnels/{tunnel_id}/certificates/{certificate_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels/{tunnel_id}/certificates/{certificate_id}/archive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels/{tunnel_id}/reveal_token"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tunnels/{tunnel_id}/rotate_token"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/user_profiles"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/user_profiles"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}/action_urls"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}/enrollment_url"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/user_profiles/{user_profile_id}/providers/google/data_controls"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}/providers/google/data_controls"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vaults"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/vaults/{vault_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vaults/{vault_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vaults/{vault_id}/credentials"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}/credentials"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/vaults/{vault_id}/credentials/{credential_id}"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vaults/{vault_id}/credentials/{credential_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}/credentials/{credential_id}"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}/credentials/{credential_id}/archive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate"
+  }
+ ],
+ "named": {
+  "Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Get": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/configuration"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Update": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "body": {
+    "properties": {
+     "mode": {
+      "properties": {
+       "type": {
+        "enum": [
+         "organization",
+         "rbac_groups"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "type": "object"
+     },
+     "rbac_group_order": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "rbac_group_order_version": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/configuration"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.RBACGroupDefault.Get": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_group_default"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.RBACGroupDefault.Update": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "body": {
+    "properties": {
+     "settings": {
+      "additionalProperties": true,
+      "type": "object"
+     }
+    },
+    "required": [
+     "settings"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_group_default"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Delete": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Get": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "method": "GET",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  "Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Set": {
+   "beta": "ce-claude-code-managed-settings-2026-10-06",
+   "body": {
+    "properties": {
+     "settings": {
+      "additionalProperties": true,
+      "type": "object"
+     }
+    },
+    "required": [
+     "settings"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}"
+  },
+  "Beta.Organization.ClaudeTag.Bundles.Get": {
+   "beta": "experimental-claude-tag-2026-10-21",
+   "method": "GET",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}"
+  },
+  "Beta.Organization.ClaudeTag.Bundles.Update": {
+   "beta": "experimental-claude-tag-2026-10-21",
+   "body": {
+    "properties": {
+     "instructions": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/claude_tag/bundles/{bundle_id}"
+  },
+  "Beta.Organization.ExternalStorage.Delete": {
+   "beta": "efs-2026-10-01",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  "Beta.Organization.ExternalStorage.Get": {
+   "beta": "efs-2026-10-01",
+   "method": "GET",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  "Beta.Organization.ExternalStorage.New": {
+   "beta": "efs-2026-10-01",
+   "body": {
+    "properties": {
+     "display_name": {
+      "type": "string"
+     },
+     "provider_config": {
+      "properties": {
+       "account_id": {
+        "type": "string"
+       },
+       "bucket_name": {
+        "type": "string"
+       },
+       "project_number": {
+        "type": "string"
+       },
+       "region": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "aws",
+         "gcp"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "bucket_name",
+       "region",
+       "type"
+      ],
+      "type": "object"
+     },
+     "user_profile_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "provider_config"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/external_storage"
+  },
+  "Beta.Organization.ExternalStorage.Update": {
+   "beta": "efs-2026-10-01",
+   "body": {
+    "properties": {
+     "display_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "display_name"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/external_storage/{external_storage_id}"
+  },
+  "Beta.Organization.PluginMarketplaces.Get": {
+   "beta": "ce-plugins-2026-09-01",
+   "method": "GET",
+   "path": "/v1/organizations/plugin_marketplaces/{marketplace_id}"
+  },
+  "Beta.Organization.PluginMarketplaces.Update": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {
+     "default_installation_preference": {
+      "enum": [
+       "auto_install",
+       "available",
+       "not_available",
+       "required"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "default_installation_preference"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/plugin_marketplaces/{marketplace_id}"
+  },
+  "Beta.Organization.Plugins.Delete": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/organizations/plugins/{plugin_id}"
+  },
+  "Beta.Organization.Plugins.Get": {
+   "beta": "ce-plugins-2026-09-01",
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}"
+  },
+  "Beta.Organization.Plugins.InstallationSettings.List": {
+   "beta": "ce-plugins-2026-09-01",
+   "method": "GET",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings"
+  },
+  "Beta.Organization.Plugins.InstallationSettings.Remove": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}"
+  },
+  "Beta.Organization.Plugins.InstallationSettings.Set": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {
+     "installation_preference": {
+      "enum": [
+       "auto_install",
+       "available",
+       "not_available",
+       "required"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "installation_preference"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}"
+  },
+  "Beta.Organization.Plugins.New": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {
+     "files": {
+      "items": {
+       "format": "binary",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "release_notes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "files"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/plugins"
+  },
+  "Beta.Organization.Plugins.Versions.New": {
+   "beta": "ce-plugins-2026-09-01",
+   "body": {
+    "properties": {
+     "files": {
+      "items": {
+       "format": "binary",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "release_notes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "files"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/plugins/{plugin_id}/versions"
+  },
+  "Beta.Organization.Providers.Google.Projects.DataControls.Get": {
+   "beta": "google-managed-data-controls-2026-09-01",
+   "method": "GET",
+   "path": "/v1/organizations/providers/google/projects/{project_number}/data_controls"
+  },
+  "Beta.Organization.Providers.Google.Projects.DataControls.Update": {
+   "beta": "google-managed-data-controls-2026-09-01",
+   "body": {
+    "properties": {
+     "cmek": {
+      "properties": {
+       "external_key_ids": {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       "type": {
+        "enum": [
+         "disabled",
+         "enabled"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "type": "object"
+     },
+     "storage": {
+      "properties": {
+       "buckets": {
+        "additionalProperties": {
+         "properties": {
+          "bucket_name": {
+           "type": "string"
+          },
+          "project_number": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "bucket_name",
+          "project_number"
+         ],
+         "type": "object"
+        },
+        "type": "object"
+       },
+       "type": {
+        "enum": [
+         "disabled",
+         "enabled"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/providers/google/projects/{project_number}/data_controls"
+  },
+  "Beta.Organization.TelemetryDestinations.Workspaces.Add": {
+   "beta": "telemetry-destinations-2026-08-11",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}"
+  },
+  "Beta.Organization.TelemetryDestinations.Workspaces.List": {
+   "beta": "telemetry-destinations-2026-08-11",
+   "method": "GET",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces"
+  },
+  "Beta.Organization.TelemetryDestinations.Workspaces.Remove": {
+   "beta": "telemetry-destinations-2026-08-11",
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}"
+  },
+  "Beta.UserProfiles.Providers.Google.DataControls.Get": {
+   "beta": "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01",
+   "method": "GET",
+   "path": "/v1/user_profiles/{user_profile_id}/providers/google/data_controls"
+  },
+  "Beta.UserProfiles.Providers.Google.DataControls.Update": {
+   "beta": "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01",
+   "body": {
+    "properties": {
+     "cmek": {
+      "properties": {
+       "external_key_ids": {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       "type": {
+        "enum": [
+         "disabled",
+         "enabled"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "type": "object"
+     },
+     "storage": {
+      "properties": {
+       "buckets": {
+        "additionalProperties": {
+         "properties": {
+          "bucket_name": {
+           "type": "string"
+          },
+          "project_number": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "bucket_name",
+          "project_number"
+         ],
+         "type": "object"
+        },
+        "type": "object"
+       },
+       "type": {
+        "enum": [
+         "disabled",
+         "enabled"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}/providers/google/data_controls"
+  },
+  "Files.Delete": {
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/files/{file_id}"
+  },
+  "Files.GetMetadata": {
+   "method": "GET",
+   "path": "/v1/files/{file_id}"
+  },
+  "Files.Upload": {
+   "body": {
+    "properties": {
+     "expires_in_seconds": {
+      "type": "integer"
+     },
+     "file": {
+      "format": "binary",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/files"
+  },
+  "Organization.APIKeys.Get": {
+   "method": "GET",
+   "path": "/v1/organizations/api_keys/{api_key_id}"
+  },
+  "Organization.APIKeys.Update": {
+   "body": {
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "active",
+       "archived",
+       "inactive"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/api_keys/{api_key_id}"
+  },
+  "Organization.Invites.Delete": {
+   "method": "DELETE",
+   "path": "/v1/organizations/invites/{invite_id}"
+  },
+  "Organization.Invites.Get": {
+   "method": "GET",
+   "path": "/v1/organizations/invites/{invite_id}"
+  },
+  "Organization.Invites.New": {
+   "body": {
+    "properties": {
+     "email": {
+      "type": "string"
+     },
+     "rbac_group_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "role": {
+      "enum": [
+       "billing",
+       "claude_code_user",
+       "developer",
+       "managed",
+       "user"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "role"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/invites"
+  },
+  "Organization.Users.Get": {
+   "method": "GET",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  "Organization.Users.Remove": {
+   "method": "DELETE",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  "Organization.Users.Update": {
+   "body": {
+    "properties": {
+     "role": {
+      "enum": [
+       "billing",
+       "claude_code_user",
+       "developer",
+       "managed",
+       "user"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "role"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/users/{user_id}"
+  },
+  "Organization.Workspaces.RateLimits.List": {
+   "method": "GET",
+   "path": "/v1/organizations/workspaces/{workspace_id}/rate_limits"
+  },
+  "Organization.Workspaces.RateLimits.Update": {
+   "body": {
+    "properties": {
+     "limits": {
+      "items": {
+       "properties": {
+        "type": {
+         "enum": [
+          "fast_itpmca",
+          "fast_otpm",
+          "input_tokens_per_minute",
+          "input_tokens_per_minute_cache_aware",
+          "output_tokens_per_minute",
+          "requests_per_minute",
+          "tokens_per_day",
+          "tokens_per_minute",
+          "tool_uses_per_second"
+         ],
+         "type": "string"
+        },
+        "value": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "value",
+        "type"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "limits"
+    ],
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}"
+  },
+  "UserProfiles.Delete": {
+   "body": {
+    "properties": {},
+    "type": "object"
+   },
+   "method": "DELETE",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  },
+  "UserProfiles.Get": {
+   "method": "GET",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  },
+  "UserProfiles.New": {
+   "body": {
+    "properties": {
+     "access_type": {
+      "enum": [
+       "application",
+       "passthrough"
+      ],
+      "type": "string"
+     },
+     "external_user_details": {
+      "properties": {
+       "account_status": {
+        "enum": [
+         "active",
+         "suspended",
+         "blocked"
+        ],
+        "type": "string"
+       },
+       "country": {
+        "type": "string"
+       },
+       "email_hash": {
+        "type": "string"
+       },
+       "entity_type": {
+        "enum": [
+         "individual",
+         "business",
+         "non_profit",
+         "government"
+        ],
+        "type": "string"
+       },
+       "name_hash": {
+        "type": "string"
+       },
+       "onboarded_at": {
+        "format": "date-time",
+        "type": "string"
+       },
+       "reference_id": {
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "metadata": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/user_profiles"
+  },
+  "UserProfiles.Update": {
+   "body": {
+    "properties": {
+     "access_type": {
+      "enum": [
+       "application",
+       "passthrough"
+      ],
+      "type": "string"
+     },
+     "external_user_details": {
+      "properties": {
+       "account_status": {
+        "enum": [
+         "active",
+         "suspended",
+         "blocked"
+        ],
+        "type": "string"
+       },
+       "country": {
+        "type": "string"
+       },
+       "email_hash": {
+        "type": "string"
+       },
+       "entity_type": {
+        "enum": [
+         "individual",
+         "business",
+         "non_profit",
+         "government"
+        ],
+        "type": "string"
+       },
+       "name_hash": {
+        "type": "string"
+       },
+       "onboarded_at": {
+        "format": "date-time",
+        "type": "string"
+       },
+       "reference_id": {
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "metadata": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "method": "POST",
+   "path": "/v1/user_profiles/{user_profile_id}"
+  }
+ }
+}
