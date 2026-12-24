@@ -1,0 +1,101 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "body": "{\"default_installation_preference\":\"auto_install\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"auto_install\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"auto_install\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"auto_install\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "body": "{\"default_installation_preference\":\"changed-default_installation_preference\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"changed-default_installation_preference\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"changed-default_installation_preference\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "body": "{\"default_installation_preference\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "body": "{\"default_installation_preference\":\"changed-default_installation_preference\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"changed-default_installation_preference\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"changed-default_installation_preference\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/plugin_marketplaces/example-marketplaceId",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default_installation_preference\":\"changed-default_installation_preference\"}\n"
+    }
+  ]
+}

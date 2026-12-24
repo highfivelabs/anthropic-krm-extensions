@@ -1,1 +1,14 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
+agents,1,0,1,100.0
+deployments,1,0,1,100.0
+dreams,1,0,0,0.0
+environments,2,0,1,50.0
+files,1,0,1,100.0
+memory_stores,2,0,2,100.0
+messages,1,0,0,0.0
+organizations,33,0,31,93.9
+sessions,3,0,0,0.0
+skills,2,0,1,50.0
+tunnels,2,0,2,100.0
+user_profiles,2,0,2,100.0
+vaults,2,0,2,100.0

@@ -1,0 +1,49 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_code/managed_settings/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_code/managed_settings/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_code/managed_settings/configuration",
+      "body": "{\"mode\":{\"type\":\"rbac_groups\"},\"rbac_group_order\":[\"rbac_group_example\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":{\"type\":\"rbac_groups\"},\"rbac_group_order\":[\"rbac_group_example\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_code/managed_settings/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":{\"type\":\"rbac_groups\"},\"rbac_group_order\":[\"rbac_group_example\"]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_code/managed_settings/configuration",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":{\"type\":\"rbac_groups\"},\"rbac_group_order\":[\"rbac_group_example\"]}\n"
+    }
+  ]
+}

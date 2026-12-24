@@ -1,0 +1,41 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/workspaces/wrkspc_example/rate_limits?include_inherited=true",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/workspaces/wrkspc_example/rate_limits?include_inherited=true",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/workspaces/wrkspc_example/rate_limits/rl_example",
+      "body": "{\"limits\":[{\"type\":\"requests_per_minute\",\"value\":100}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"limits\":[{\"type\":\"requests_per_minute\",\"value\":100}],\"rate_limit_id\":\"rl_example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/workspaces/wrkspc_example/rate_limits?include_inherited=true",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"limits\":[{\"type\":\"requests_per_minute\",\"value\":100}],\"rate_limit_id\":\"rl_example\"}]}\n"
+    }
+  ]
+}

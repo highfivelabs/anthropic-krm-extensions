@@ -24,6 +24,18 @@
 #   model:     root model for a resource with no MarshalJSON method
 #   noUpdate:  leave out the provider's update call (the comment says why)
 #
+# A resource the provider does not have names, in place of terraform, the Go
+# SDK's calls; its fields are those calls' request fields (sdk.py):
+#
+#   sdk:       {create, read, update, delete}: the calls, as api.md names them
+#              after "client."; crud, upsert (written in place) or settings
+#   dropFields: request fields that are not the resource's: why, in a comment
+#   compare:   as krm-rest-runtime's
+#   protect:   what deleting the object loses, where it cannot be undone
+#   pluginUpload: the multipart files for a Plugin and its versions
+#   multipart: fields that are one uploaded file each
+#   (a read from a list takes the list's page size in read.query)
+#
 # Types with no kind are in vendor.yaml's hardBlocks, with the reason.
 kinds:
   # ---- Claude Managed Agents
@@ -159,3 +171,160 @@ kinds:
     skillUpload: true
     createOnly: [display_name]
     sample: *skill-sample
+
+  # ---- Resources the Terraform provider does not have (sdk.json)
+  ClaudeCodeManagedSettings:
+    group: claude
+    shape: settings
+    sdk:
+      read: Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Get
+      update: Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Update
+    # The version of the order that a change is based on: hooks.go sends the
+    # one it just read.
+    dropFields: [rbac_group_order_version]
+    sample: {mode: {type: rbac_groups}, rbac_group_order: [rbac_group_example]}
+  ClaudeCodeDefaultSettings:
+    group: claude
+    shape: settings
+    sdk:
+      read: Beta.Organization.ClaudeCode.ManagedSettings.RBACGroupDefault.Get
+      update: Beta.Organization.ClaudeCode.ManagedSettings.RBACGroupDefault.Update
+    sample: &claude-code-settings
+      settings: {permissions: {deny: ['Read(./.env)']}}
+  ClaudeCodeRbacGroupSettings:
+    group: claude
+    shape: upsert
+    sdk:
+      read: Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Get
+      update: Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Set
+      delete: Beta.Organization.ClaudeCode.ManagedSettings.RBACGroups.Delete
+    sample: {rbacGroupId: rbac_group_example, <<: *claude-code-settings}
+  ClaudeTagBundle:
+    group: claude
+    shape: settings
+    sdk:
+      read: Beta.Organization.ClaudeTag.Bundles.Get
+      update: Beta.Organization.ClaudeTag.Bundles.Update
+    sample: {bundleId: capp_example, instructions: Answer in one paragraph.}
+  Plugin:
+    group: plugin
+    sdk:
+      create: Beta.Organization.Plugins.New
+      read: Beta.Organization.Plugins.Get
+      update: Beta.Organization.Plugins.Versions.New
+      delete: Beta.Organization.Plugins.Delete
+    pluginUpload: true
+    writeOnly: [release_notes]
+    protect: Deleting the Plugin also deletes all its versions and installation settings.
+    sample:
+      files:
+      - name: .claude-plugin/plugin.json
+        content: '{"name": "example", "version": "1.0.0", "description": "Reviews short notes."}'
+      - name: skills/review/SKILL.md
+        content: |
+          ---
+          name: review
+          description: Reviews a short note.
+          ---
+          Say what the note leaves out.
+  PluginInstallationSetting:
+    group: plugin
+    shape: upsert
+    sdk:
+      read: Beta.Organization.Plugins.InstallationSettings.List
+      update: Beta.Organization.Plugins.InstallationSettings.Set
+      delete: Beta.Organization.Plugins.InstallationSettings.Remove
+    # hooks.go gives each entry its target_id: what its path names it by.
+    read: {query: {limit: '100'}, find: {list: data, field: target_id, param: target}}
+  PluginMarketplace:
+    group: plugin
+    shape: settings
+    sdk:
+      read: Beta.Organization.PluginMarketplaces.Get
+      update: Beta.Organization.PluginMarketplaces.Update
+  ApiKey:
+    group: api
+    shape: settings
+    sdk:
+      read: Organization.APIKeys.Get
+      update: Organization.APIKeys.Update
+    sample: {apiKeyId: apikey_example, name: ci, status: active}
+  OrganizationInvite:
+    group: organization
+    sdk:
+      create: Organization.Invites.New
+      read: Organization.Invites.Get
+      delete: Organization.Invites.Delete
+    compare: {rbac_group_ids: unordered}
+    sample: {email: person@example.com, role: developer}
+  OrganizationUser:
+    group: organization
+    shape: upsert
+    sdk:
+      read: Organization.Users.Get
+      update: Organization.Users.Update
+      delete: Organization.Users.Remove
+    protect: Deleting the object removes the person from the organization.
+  WorkspaceRateLimit:
+    group: workspace
+    shape: settings
+    sdk:
+      read: Organization.Workspaces.RateLimits.List
+      update: Organization.Workspaces.RateLimits.Update
+    # Inherited groups too: one with no override yet is there to be read.
+    read: {query: {include_inherited: 'true'}, find: {list: data, field: rate_limit_id, param: rate_limit_id}}
+    sample: {workspaceId: wrkspc_example, rateLimitId: rl_example, limits: [{type: requests_per_minute, value: 100}]}
+  TelemetryDestinationWorkspace:
+    group: telemetry
+    shape: upsert
+    sdk:
+      read: Beta.Organization.TelemetryDestinations.Workspaces.List
+      update: Beta.Organization.TelemetryDestinations.Workspaces.Add
+      delete: Beta.Organization.TelemetryDestinations.Workspaces.Remove
+    read: {query: {limit: '1000'}, find: {list: data, field: workspace_id, param: workspace_id}}
+  ExternalStorage:
+    group: external
+    sdk:
+      create: Beta.Organization.ExternalStorage.New
+      read: Beta.Organization.ExternalStorage.Get
+      update: Beta.Organization.ExternalStorage.Update
+      delete: Beta.Organization.ExternalStorage.Delete
+    sample:
+      display_name: example
+      provider_config: {type: aws, account_id: '123456789012', bucket_name: example-bucket, region: us-east-1}
+  GoogleProjectDataControls:
+    group: google
+    shape: settings
+    sdk:
+      read: Beta.Organization.Providers.Google.Projects.DataControls.Get
+      update: Beta.Organization.Providers.Google.Projects.DataControls.Update
+    sample:
+      projectNumber: '123456789012'
+      <<: &data-controls
+        cmek: {type: enabled, external_key_ids: {us: ekey_example}}
+        storage: {type: enabled, buckets: {us: {project_number: '123456789012', bucket_name: example-bucket}}}
+  UserProfile:
+    group: user
+    sdk:
+      create: UserProfiles.New
+      read: UserProfiles.Get
+      update: UserProfiles.Update
+      delete: UserProfiles.Delete
+    protect: The API cannot restore a deleted user profile. Stop sending its ID on requests first.
+    sample: {name: Example customer, external_user_details: {reference_id: customer-1}}
+  UserProfileGoogleDataControls:
+    group: user
+    shape: settings
+    sdk:
+      read: Beta.UserProfiles.Providers.Google.DataControls.Get
+      update: Beta.UserProfiles.Providers.Google.DataControls.Update
+    sample: {userProfileId: uprof_example, <<: *data-controls}
+  File:
+    group: file
+    sdk:
+      create: Files.Upload
+      read: Files.GetMetadata
+      delete: Files.Delete
+    multipart: [file]
+    writeOnly: [expires_in_seconds]
+    sample: {file: {name: notes.txt, content: example}}

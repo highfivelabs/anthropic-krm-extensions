@@ -1,16 +1,22 @@
 # anthropic-krm-extensions
 
 Kubernetes kinds for the Claude Platform configuration that Anthropic's own
-Terraform provider (`anthropics/anthropic`) manages: organization
-administration (workspaces and their members, service accounts, RBAC groups,
-workload identity federation, external keys, compliance settings, spend
-limits, webhooks, telemetry) and Claude Managed Agents (agents, environments,
-deployments, vaults and their credentials, memory stores, MCP tunnels).
-Anthropic publishes no Kubernetes operator.
+Terraform provider (`anthropics/anthropic`) manages, and for what its API has
+beyond that: organization administration (workspaces and their members and
+rate limits, users and invites, service accounts, RBAC groups, workload
+identity federation, external keys and storage, compliance settings, spend
+limits, webhooks, telemetry), Claude Code's managed settings, plugins, user
+profiles, and Claude Managed Agents (agents, environments, deployments,
+vaults and their credentials, memory stores, MCP tunnels). Anthropic
+publishes no Kubernetes operator.
 
 By the numbers: `anthropics/anthropic` 0.1.0 (in beta, first released
-2026-12-03) has 33 resources. This repository adds **28 kinds** standing in
-for **30 of 33 (91%)** of them. The other 3 are in "Not covered" below.
+2026-12-03) has 33 resources. 28 of this repository's **45 kinds** stand in
+for **30 of 33 (91%)** of them; the other 3 are in "Not covered" below. The
+API itself has 53 resources that can be declared, and **44 have a kind**
+(83%). [docs/coverage](docs/coverage/README.md) lists them all, and
+[priority.csv](docs/coverage/priority.csv) says why each of the other 9 has
+none.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -20,7 +26,8 @@ a test organization's Admin API key (`hack/live/live.yaml`).
 ## How it works
 
 Anthropic publishes no OpenAPI spec of these APIs, so the kinds are derived
-from the two things it does publish that are generated from one:
+from the two things it does publish that are generated from one (a resource
+the provider lacks, from the SDK alone):
 
 - the Terraform provider
   ([anthropics/terraform-provider-anthropic](https://github.com/anthropics/terraform-provider-anthropic),
@@ -29,14 +36,15 @@ from the two things it does publish that are generated from one:
   schema describes them, and its Create, Read, Update and Delete name the
   SDK calls they make;
 - the Go SDK ([anthropics/anthropic-sdk-go](https://github.com/anthropics/anthropic-sdk-go),
-  Apache-2.0): each call's method, path and `anthropic-beta` header.
+  Apache-2.0): each call's method, path and `anthropic-beta` header, and its
+  request's fields.
 
 `hack/gen/anthropic/refresh.sh` reads both at the versions
 `hack/gen/anthropic/pins.yaml` names, with `terraform providers schema
--json`, into `hack/gen/anthropic/provider.json`. `hack/gen/anthropic/derive.py`
-turns that into one hand-written kind per resource (`hack/gen/kinds/`, in
-[krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
-format), following `hack/gen/anthropic/kinds.yaml` for what the model alone
+-json`, into `hack/gen/anthropic/provider.json` and `sdk.json`.
+`hack/gen/anthropic/derive.py` turns those into one hand-written kind per
+resource (`hack/gen/kinds/`, in
+[krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s format), following `hack/gen/anthropic/kinds.yaml` for what the model alone
 cannot say (the API group, a member's ID, a read from a list). The runtime's
 generator then writes:
 
@@ -63,10 +71,10 @@ does. An archived resource counts as gone, as the provider drops it from
 state: the object makes a new one.
 
 Deletion protection works as the provider's `deletion_protection`, which is
-on by default. Thirteen kinds whose deletion cannot be undone (Agent,
+on by default. Sixteen kinds whose deletion cannot be undone (Agent,
 Environment, MemoryStore, Vault, Tunnel, ClaudeTagSlackChannel, RbacGroup,
-ServiceAccount, Workspace, FederationIssuer, FederationRule, Skill, and
-BetaSkill) delete or archive their resource only when the object carries
+ServiceAccount, Workspace, FederationIssuer, FederationRule, Skill,
+BetaSkill, Plugin, OrganizationUser and UserProfile) delete or archive their resource only when the object carries
 `krm.hfl.dev/deletion-policy: delete`. Without it, deleting the object
 sends nothing and leaves it Ready False with reason `DeletionProtected`. `abandon` releases the
 resource without deleting it.
@@ -148,6 +156,11 @@ spec:
 | Kind | Terraform equivalent | Shape | Read |
 | --- | --- | --- | --- |
 | `agent.anthropic.hfl.dev/v1alpha1` `Agent` | `anthropic_beta_agent` | crud | `GET /v1/agents/{id}` |
+| `api.anthropic.hfl.dev/v1alpha1` `ApiKey` | none | settings | `GET /v1/organizations/api_keys/{api_key_id}` |
+| `claude.anthropic.hfl.dev/v1alpha1` `ClaudeCodeDefaultSettings` | none | settings | `GET /v1/organizations/claude_code/managed_settings/rbac_group_default` |
+| `claude.anthropic.hfl.dev/v1alpha1` `ClaudeCodeManagedSettings` | none | settings | `GET /v1/organizations/claude_code/managed_settings/configuration` |
+| `claude.anthropic.hfl.dev/v1alpha1` `ClaudeCodeRbacGroupSettings` | none | upsert | `GET /v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}` |
+| `claude.anthropic.hfl.dev/v1alpha1` `ClaudeTagBundle` | none | settings | `GET /v1/organizations/claude_tag/bundles/{bundle_id}` |
 | `claude.anthropic.hfl.dev/v1alpha1` `ClaudeTagBundleTarget` | `anthropic_beta_claude_tag_bundle_target` | crud | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{id}` |
 | `claude.anthropic.hfl.dev/v1alpha1` `ClaudeTagSlackChannel` | `anthropic_beta_claude_tag_slack_channel` | crud | `GET /v1/organizations/claude_tag/slack_channels/{id}` |
 | `claude.anthropic.hfl.dev/v1alpha1` `ClaudeTagSlackWorkspace` | `anthropic_beta_claude_tag_slack_workspace` | settings | `GET /v1/organizations/claude_tag/slack_workspaces/{id}` |
@@ -155,23 +168,37 @@ spec:
 | `deployment.anthropic.hfl.dev/v1alpha1` `Deployment` | `anthropic_beta_deployment` | crud | `GET /v1/deployments/{id}` |
 | `environment.anthropic.hfl.dev/v1alpha1` `Environment` | `anthropic_beta_environment` | crud | `GET /v1/environments/{id}` |
 | `external.anthropic.hfl.dev/v1alpha1` `ExternalKey` | `anthropic_external_key` | crud | `GET /v1/organizations/external_keys/{id}` |
+| `external.anthropic.hfl.dev/v1alpha1` `ExternalStorage` | none | crud | `GET /v1/organizations/external_storage/{id}` |
 | `federation.anthropic.hfl.dev/v1alpha1` `FederationIssuer` | `anthropic_federation_issuer` | crud | `GET /v1/organizations/federation_issuers/{id}` |
 | `federation.anthropic.hfl.dev/v1alpha1` `FederationRule` | `anthropic_federation_rule` | crud | `GET /v1/organizations/federation_rules/{id}` |
 | `federation.anthropic.hfl.dev/v1alpha1` `FederationRuleWorkspace` | `anthropic_federation_rule_workspace` | crud | `GET /v1/organizations/federation_rules/{federation_rule_id}/workspaces` (found by `workspace_id`) |
+| `file.anthropic.hfl.dev/v1alpha1` `File` | none | crud | `GET /v1/files/{id}` |
+| `google.anthropic.hfl.dev/v1alpha1` `GoogleProjectDataControls` | none | settings | `GET /v1/organizations/providers/google/projects/{project_number}/data_controls` |
 | `memory.anthropic.hfl.dev/v1alpha1` `Memory` | `anthropic_beta_memory` | crud | `GET /v1/memory_stores/{memory_store_id}/memories/{id}` |
 | `memory.anthropic.hfl.dev/v1alpha1` `MemoryStore` | `anthropic_beta_memory_store` | crud | `GET /v1/memory_stores/{id}` |
+| `organization.anthropic.hfl.dev/v1alpha1` `OrganizationInvite` | none | crud | `GET /v1/organizations/invites/{id}` |
+| `organization.anthropic.hfl.dev/v1alpha1` `OrganizationUser` | none | upsert | `GET /v1/organizations/users/{user_id}` |
 | `organization.anthropic.hfl.dev/v1alpha1` `OrganizationWebhook` | `anthropic_beta_organization_webhook` | crud | `GET /v1/organizations/webhooks/{id}` |
+| `plugin.anthropic.hfl.dev/v1alpha1` `Plugin` | none | crud | `GET /v1/organizations/plugins/{id}` |
+| `plugin.anthropic.hfl.dev/v1alpha1` `PluginInstallationSetting` | none | upsert | `GET /v1/organizations/plugins/{plugin_id}/installation_settings` (found by `target_id`) |
+| `plugin.anthropic.hfl.dev/v1alpha1` `PluginMarketplace` | none | settings | `GET /v1/organizations/plugin_marketplaces/{marketplace_id}` |
 | `rbac.anthropic.hfl.dev/v1alpha1` `RbacGroup` | `anthropic_rbac_group`, `anthropic_beta_rbac_group` | crud | `GET /v1/organizations/rbac_groups/{id}` |
 | `rbac.anthropic.hfl.dev/v1alpha1` `RbacGroupMember` | `anthropic_rbac_group_member`, `anthropic_beta_rbac_group_member` | crud | `GET /v1/organizations/rbac_groups/{rbac_group_id}/members` (found by `user_id`) |
 | `service.anthropic.hfl.dev/v1alpha1` `ServiceAccount` | `anthropic_service_account` | crud | `GET /v1/organizations/service_accounts/{id}` |
+| `skill.anthropic.hfl.dev/v1alpha1` `BetaSkill` | `anthropic_beta_skill` | crud | `GET /v1/skills/{id}` |
+| `skill.anthropic.hfl.dev/v1alpha1` `Skill` | `anthropic_skill` | crud | `GET /v1/skills/{id}` |
 | `spend.anthropic.hfl.dev/v1alpha1` `SpendLimit` | `anthropic_beta_spend_limit` | crud | `GET /v1/organizations/spend_limits/{id}` |
 | `telemetry.anthropic.hfl.dev/v1alpha1` `TelemetryDestination` | `anthropic_beta_telemetry_destination` | crud | `GET /v1/organizations/telemetry_destinations/{id}` |
+| `telemetry.anthropic.hfl.dev/v1alpha1` `TelemetryDestinationWorkspace` | none | upsert | `GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces` (found by `workspace_id`) |
 | `tunnel.anthropic.hfl.dev/v1alpha1` `Tunnel` | `anthropic_beta_tunnel` | crud | `GET /v1/tunnels/{id}` |
 | `tunnel.anthropic.hfl.dev/v1alpha1` `TunnelCertificate` | `anthropic_beta_tunnel_certificate` | crud | `GET /v1/tunnels/{tunnel_id}/certificates/{id}` |
+| `user.anthropic.hfl.dev/v1alpha1` `UserProfile` | none | crud | `GET /v1/user_profiles/{id}` |
+| `user.anthropic.hfl.dev/v1alpha1` `UserProfileGoogleDataControls` | none | settings | `GET /v1/user_profiles/{user_profile_id}/providers/google/data_controls` |
 | `vault.anthropic.hfl.dev/v1alpha1` `Vault` | `anthropic_beta_vault` | crud | `GET /v1/vaults/{id}` |
 | `vault.anthropic.hfl.dev/v1alpha1` `VaultCredential` | `anthropic_beta_vault_credential` | crud | `GET /v1/vaults/{vault_id}/credentials/{id}` |
 | `workspace.anthropic.hfl.dev/v1alpha1` `Workspace` | `anthropic_workspace` | crud | `GET /v1/organizations/workspaces/{id}` |
 | `workspace.anthropic.hfl.dev/v1alpha1` `WorkspaceMember` | `anthropic_workspace_member` | crud | `GET /v1/organizations/workspaces/{workspace_id}/members/{id}` |
+| `workspace.anthropic.hfl.dev/v1alpha1` `WorkspaceRateLimit` | none | settings | `GET /v1/organizations/workspaces/{workspace_id}/rate_limits` (found by `rate_limit_id`) |
 | `workspace.anthropic.hfl.dev/v1alpha1` `WorkspaceServiceAccount` | `anthropic_workspace_service_account` | crud | `GET /v1/organizations/workspaces/{workspace_id}/service_accounts/{id}` |
 
 **Notes.** API groups are named for the resource's area, past the release
@@ -187,6 +214,37 @@ scope and period); this repository does not yet, so a changed limit shows
 as drift to fix by re-creating the object. Kinds the API cannot change
 (`Tunnel`, `TunnelCertificate`, `ClaudeTagBundleTarget`, the members without
 a role) report a changed spec as drift the same way.
+
+What to know of the kinds beyond Terraform:
+
+- `ClaudeCodeRbacGroupSettings` and `ClaudeCodeDefaultSettings` hold the whole
+  settings document. A field added elsewhere is removed at the next sync.
+  They take effect once `ClaudeCodeManagedSettings` sets the mode to
+  `rbac_groups`. Set the default settings first: a member in none of the
+  groups gets nothing without them.
+- A kind that is only settings (`ClaudeCodeManagedSettings`,
+  `ClaudeCodeDefaultSettings`, `ClaudeTagBundle`, `PluginMarketplace`,
+  `ApiKey`, `WorkspaceRateLimit`, `GoogleProjectDataControls`,
+  `UserProfileGoogleDataControls`) leaves them as they are when the object is
+  deleted. To clear a workspace's own rate limits, set `limits: []` first.
+- `ApiKey` changes the name and status of a key made in the Claude Console.
+  The API makes no keys. Setting `status: archived` is for good.
+- `OrganizationUser` sets the role of someone who is already a member, and
+  `OrganizationInvite` invites someone. The API deletes only an invite that is
+  still pending: to let go of an accepted one, annotate the object with
+  `krm.hfl.dev/deletion-policy: abandon` before deleting it.
+- A `Plugin` holds its files in the object, and a `File` its content, so
+  either is at most about 1 MiB. The manager keeps every object in memory:
+  with many large ones, raise its memory limit.
+- `ExternalStorage` registers a bucket. Once the bucket is set up, activate the
+  storage with the API's `activate` call, which this repository does not make.
+- `GoogleProjectDataControls` takes the API key of a user or service account
+  that may change these controls: the API refuses an Admin API key. When a
+  region's key is replaced or removed, keep the old one usable until the time
+  that `status.atProvider` gives for it.
+- With `krm.hfl.dev/reconcile-policy: observe`, a kind that is found in a list is
+  looked for on the list's first page only, and a `PluginInstallationSetting`
+  is not found.
 
 ## Not covered
 

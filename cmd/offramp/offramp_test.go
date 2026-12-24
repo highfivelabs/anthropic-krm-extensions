@@ -98,6 +98,9 @@ func TestAdoptsWithoutAWrite(t *testing.T) {
 	defer srv.Close()
 	for i := range f.Reconcilable().Kinds {
 		k := &f.Reconcilable().Kinds[i]
+		if len(k.Terraform) == 0 {
+			continue // no state holds it
+		}
 		tf := k.Terraform[0]
 		tm := m.Types[tf]
 		t.Run(k.Kind, func(t *testing.T) {

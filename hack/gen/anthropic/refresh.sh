@@ -2,7 +2,7 @@
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
 #
-# Rewrite provider.json from the provider and SDK that pins.yaml names:
+# Rewrite provider.json and sdk.json from the provider and SDK that pins.yaml names:
 # the provider's source at its commit, the SDK module at its version, and
 # the provider's schema from `terraform providers schema -json` (terraform
 # checks the provider's signature on init). Needs git, go and terraform.
@@ -32,4 +32,5 @@ EOF
 (cd "$work/tf" && terraform init -input=false -no-color >/dev/null && terraform providers schema -json >"$work/schema.json")
 
 python3 "$here/derive.py" refresh "$work/provider" "$sdk" "$work/schema.json"
-echo "wrote $here/provider.json"
+python3 "$here/sdk.py" "$sdk"
+echo "wrote $here/provider.json and $here/sdk.json"

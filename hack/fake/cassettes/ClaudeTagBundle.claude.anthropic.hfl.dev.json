@@ -1,0 +1,101 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "agent": 280000005,
+    "env": 280000006,
+    "store": 280000003,
+    "vault": 280000001
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "body": "{\"instructions\":\"Answer in one paragraph.\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"Answer in one paragraph.\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"Answer in one paragraph.\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"Answer in one paragraph.\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "body": "{\"instructions\":\"changed-instructions\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"changed-instructions\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"changed-instructions\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "body": "{\"instructions\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "body": "{\"instructions\":\"changed-instructions\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"changed-instructions\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"changed-instructions\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/claude_tag/bundles/capp_example",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"instructions\":\"changed-instructions\"}\n"
+    }
+  ]
+}

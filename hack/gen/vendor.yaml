@@ -4,7 +4,7 @@
 # so every kind here is a hand-written one (hack/gen/kinds/), and those files
 # are themselves written by hack/gen/anthropic/derive.py from Anthropic's own
 # Terraform provider and Go SDK at the versions hack/gen/anthropic/pins.yaml
-# names (README "How it works").
+# names (README "How it works"). docs/coverage counts the SDK's calls.
 vendor: anthropic
 title: Anthropic
 groupSuffix: anthropic.hfl.dev
@@ -17,6 +17,15 @@ terraform:
   prefix: anthropic
   gaps: terraform-gaps.json
 specs: []
+coverageFrom:
+  resources: anthropic/resources.json
+  counted: >-
+    Anthropic publishes no OpenAPI spec of these APIs, so an **API resource** is found among the calls of its Go SDK
+    (`hack/gen/anthropic/sdk.json`, at the version `pins.yaml` names; `sdk.py` has the rule): something one call makes
+    and another reads, singly or in a list (`crud`); a path written in place, read back and deleted (`upsert`); or one
+    written in place and read back that stays (`settings`). Reports, lists of what happened and calls that only act are
+    not resources. Claude Managed Agents on Amazon Bedrock, whose calls go to Amazon's endpoint, are not counted. A
+    resource without a kind has its reason in `priority.csv`.
 # Kinds written by hack/gen/anthropic/derive.py (hack/gen/kinds/*.yaml).
 handwritten: {dir: kinds}
 # Terraform types that are not kinds yet (README "Not covered", generated).
@@ -62,3 +71,43 @@ describe:
     spec.files: Complete upload. All file names start with the same directory, which must contain SKILL.md. Editing the files publishes a new version. Anthropic returns metadata for Skills, so the controller cannot detect file changes made outside Kubernetes.
     spec.files[].name: Relative path including the top-level directory, such as example/references/style.txt.
     spec.display_name: Display label set when creating the Skill.
+  ClaudeCodeManagedSettings:
+    spec.mode: In rbac_groups mode each member gets the settings of the first group of rbac_group_order they are in, else the default settings (ClaudeCodeDefaultSettings), else none. In organization mode everyone gets the settings made in claude.ai, which the API does not hold.
+    spec.rbac_group_order: Every group that has settings (ClaudeCodeRbacGroupSettings), once each, the one that wins first. The API refuses an order that leaves one out.
+  ClaudeCodeDefaultSettings:
+    spec.settings: The whole document of Claude Code managed settings, at most 1 MiB. Anything else in the stored document is removed.
+  ClaudeCodeRbacGroupSettings:
+    spec.settings: The whole document of Claude Code managed settings, at most 1 MiB. Anything else in the stored document is removed.
+  ClaudeTagBundle:
+    spec.instructions: At most 10,000 bytes, added to every session that can use the bundle. An empty text clears them. What the bundle gives access to is set in claude.ai.
+  Plugin:
+    spec.files: The whole plugin, with .claude-plugin/plugin.json. Editing the files uploads a new version, which members get unless a version was pinned. The API answers no contents, so files changed elsewhere are not seen.
+    spec.files[].name: The file's path within the plugin, such as skills/review/SKILL.md.
+    spec.marketplace_id: A marketplace of the organization whose plugins are uploaded. Unset, the organization's library.
+  PluginInstallationSetting:
+    spec.target: organization, or the ID of an RBAC group, whose setting comes before the organization's.
+  PluginMarketplace:
+    spec.default_installation_preference: What a plugin with no setting of its own gets, for the whole organization. It can be changed, but not removed.
+  ApiKey:
+    spec.status: archived is for good. A key is made in the Claude Console, not here.
+  OrganizationInvite:
+    spec.role: Which roles can be given depends on the kind of organization.
+  WorkspaceRateLimit:
+    spec.rateLimitId: The ID of the organization's rate limit that the workspace's limits are for.
+    spec.limits: All limits of the workspace's own. One that is not here is cleared, and the organization's applies; an empty list clears them all.
+    spec.limits[].value: A value above the organization's has no effect.
+  ExternalStorage:
+    spec.provider_config: account_id is for aws, project_number for gcp.
+    spec.user_profile_id: Ties the storage to one customer's user profile, for good.
+  GoogleProjectDataControls:
+    spec.cmek.external_key_ids: The External Key of each region (us, eu, sg or global). A region that is not here has its key removed.
+    spec.storage.buckets: The bucket of each region (us, eu, sg or global). A region that is not here has its bucket removed.
+  UserProfileGoogleDataControls:
+    spec.cmek.external_key_ids: The External Key of each region (us, eu, sg or global). A region that is not here has its key removed.
+    spec.storage.buckets: The bucket of each region (us, eu, sg or global). A region that is not here has its bucket removed.
+  UserProfile:
+    spec.metadata: At most 16 pairs, with no empty value. A key that is not here is removed.
+    spec.external_user_details: What you state about the customer. A value can be changed, but not cleared.
+  File:
+    spec.file: The file, with content as text or contentBase64 as binary data. Neither can be changed.
+    spec.expires_in_seconds: From 3600 to 7776000. When the file expires, the object uploads it again, under a new ID.
